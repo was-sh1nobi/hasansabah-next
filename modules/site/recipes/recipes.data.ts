@@ -20,8 +20,6 @@ export type RecipeData = {
   servings: string;
   steps: RecipeStep[];
   tip: string;
-  /** Add public image path here later when dish photos are ready. */
-  image?: string;
 };
 
 export const RICE_TYPES: Option<RiceTypeId>[] = [

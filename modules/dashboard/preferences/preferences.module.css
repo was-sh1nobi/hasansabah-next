@@ -35,26 +35,17 @@
   cursor: wait;
 }
 
-.placeholder {
-  display: grid;
-  place-items: center;
-  width: clamp(2.1rem, 5vw, 4.5rem);
-  aspect-ratio: 1.22;
-  border-radius: .75rem;
-  background: #d7bc8890;
-  color: #71501f;
+.methodArtwork {
+  position: relative;
+  width: clamp(2.4rem, 7vw, 4.5rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: .6rem;
+  mix-blend-mode: multiply;
 }
 
-.placeholder[data-method="chapar"],
-.placeholder[data-method="card-to-card"] {
-  background: #c58f6945;
-  color: #7a492e;
-}
-
-.placeholder[data-method="online"],
-.placeholder[data-method="sheba"] {
-  background: #a4a46748;
-  color: #4a542e;
+.methodArtwork img {
+  object-fit: contain;
 }
 
 @media (width >= 70rem) {

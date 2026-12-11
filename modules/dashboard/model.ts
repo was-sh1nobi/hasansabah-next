@@ -19,14 +19,14 @@ export type DashboardData = {
 };
 
 export const SHIPPING_METHODS = [
-  { value: "iran-post", title: "پست ایران", description: "ارسال بسته از طریق شبکهٔ پستی کشور." },
-  { value: "chapar", title: "چاپار", description: "ارسال بسته از طریق شرکت چاپار." },
+  { value: "iran-post", title: "پست ایران", description: "ارسال بسته از طریق شبکهٔ پستی کشور.", artwork: "/images/heritage/iran-post.webp" },
+  { value: "chapar", title: "چاپار", description: "ارسال بسته از طریق شرکت چاپار.", artwork: "/images/heritage/chapar.webp" },
 ] as const;
 
 export const PAYMENT_METHODS = [
-  { value: "online", title: "پرداخت آنلاین", description: "پرداخت از طریق درگاه بانکی هنگام ثبت سفارش." },
-  { value: "card-to-card", title: "کارت‌به‌کارت", description: "انتقال مبلغ سفارش به شماره کارت فروشگاه." },
-  { value: "sheba", title: "انتقال با شبا", description: "واریز مبلغ سفارش به شماره شبای فروشگاه." },
+  { value: "online", title: "پرداخت آنلاین", description: "پرداخت از طریق درگاه بانکی هنگام ثبت سفارش.", artwork: "/images/heritage/online.webp" },
+  { value: "card-to-card", title: "کارت‌به‌کارت", description: "انتقال مبلغ سفارش به شماره کارت فروشگاه.", artwork: "/images/heritage/card-to-card.webp" },
+  { value: "sheba", title: "انتقال با شبا", description: "واریز مبلغ سفارش به شماره شبای فروشگاه.", artwork: "/images/heritage/sheba.webp" },
 ] as const;
 
 export type CheckoutPreferences = {

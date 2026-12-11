@@ -18,54 +18,27 @@ import {
 
 const PERSIAN_DIGITS = ["۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
 
-// Add image paths here when the two decorative selector sketches are ready.
-const SELECTOR_IMAGES = {
-  riceStalk: undefined as string | undefined,
-  servingDish: undefined as string | undefined,
-};
-
-function ImageSlot({
+function RecipeImage({
   src,
   alt,
-  label,
+  sizes,
   className,
+  decorative = false,
 }: {
-  src?: string;
+  src: string;
   alt: string;
-  label: string;
-  className?: string;
+  sizes: string;
+  className: string;
+  decorative?: boolean;
 }) {
-  if (src) {
-    return (
-      <div className={cn("relative overflow-hidden", className)}>
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes="(min-width: 1024px) 420px, 100vw"
-          className="object-cover"
-        />
-      </div>
-    );
-  }
-
   return (
-    <div
-      role="img"
-      aria-label={alt}
-      className={cn(
-        "border-olive/30 bg-cream/25 text-ink-muted relative flex items-center justify-center border border-dashed px-3 text-center",
-        className,
-      )}
-    >
-      <span
-        aria-hidden="true"
-        className="border-olive/50 absolute start-2 top-2 size-4 border-s border-t"
-      />
-      <span className="text-xs leading-5 sm:text-[13px]">{label}</span>
-      <span
-        aria-hidden="true"
-        className="border-olive/50 absolute end-2 bottom-2 size-4 border-e border-b"
+    <div className={cn("relative overflow-hidden", className)}>
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes={sizes}
+        className={decorative ? "object-contain mix-blend-multiply" : "object-cover"}
       />
     </div>
   );
@@ -262,10 +235,11 @@ export function RecipesGuide() {
       >
         <div className="border-olive-dark/25 relative rounded-xl border px-5 py-7 sm:px-8 sm:py-8">
           <div className="grid grid-cols-1 items-center gap-7 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:grid-cols-[112px_minmax(0,1fr)_auto_minmax(0,1fr)_112px] lg:gap-6">
-            <ImageSlot
-              src={SELECTOR_IMAGES.riceStalk}
-              alt="تصویر تزئینی خوشه برنج"
-              label="جای تصویر خوشه برنج"
+            <RecipeImage
+              src="/images/heritage/rice-panicles.webp"
+              alt=""
+              sizes="112px"
+              decorative
               className="hidden aspect-square w-28 rounded-lg lg:flex"
             />
 
@@ -290,10 +264,11 @@ export function RecipesGuide() {
               onChange={setDraftStyle}
             />
 
-            <ImageSlot
-              src={SELECTOR_IMAGES.servingDish}
-              alt="تصویر تزئینی ظرف پذیرایی"
-              label="جای تصویر ظرف پذیرایی"
+            <RecipeImage
+              src="/images/heritage/serving-dish.webp"
+              alt=""
+              sizes="112px"
+              decorative
               className="hidden aspect-square w-28 rounded-lg lg:flex"
             />
           </div>
@@ -342,7 +317,7 @@ export function RecipesGuide() {
           ))}
         </dl>
 
-        {/* Two-column body: steps (right) + photo placeholder & tip (left) */}
+        {/* Two-column body: steps (right) + photo & tip (left) */}
         <div className="mt-10 grid grid-cols-1 items-start gap-10 lg:mt-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             <h3 className="font-display text-ink text-2xl sm:text-[1.75rem]">
@@ -372,10 +347,10 @@ export function RecipesGuide() {
           </div>
 
           <aside className="lg:col-span-5">
-            <ImageSlot
-              src={recipe.image}
+            <RecipeImage
+              src="/images/heritage/cooked-rice.webp"
               alt="تصویر برنج پخته‌شده حسن صباح"
-              label="جای تصویر برنج پخته‌شده"
+              sizes="(min-width: 1024px) 400px, 92vw"
               className="aspect-[4/3] w-full rounded-2xl"
             />
 

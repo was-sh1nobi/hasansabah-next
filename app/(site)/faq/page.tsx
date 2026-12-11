@@ -13,8 +13,7 @@ export const metadata: Metadata = {
     "پاسخ به پرسش‌های رایج درباره برنج ایرانی حسن صباح، انواع برنج، نحوه سفارش، ارسال، خرید عمده و نگهداری.",
 };
 
-// Add full-width hero image path here later (left subject kept, right fades out via mask).
-const FAQ_HERO_IMAGE: string | undefined = undefined;
+const FAQ_HERO_IMAGE = "/images/heritage/faq-hero.webp";
 
 const HERO_MASK_STYLE = {
   maskImage:
@@ -32,41 +31,24 @@ export default function FaqPage() {
         aria-labelledby="faq-hero-title"
         className="relative flex min-h-[300px] w-full items-center overflow-hidden sm:min-h-[340px] lg:min-h-[390px]"
       >
-        {FAQ_HERO_IMAGE ? (
-          <>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={HERO_MASK_STYLE}
-            >
-              <Image
-                src={FAQ_HERO_IMAGE}
-                alt=""
-                fill
-                loading="eager"
-                sizes="100vw"
-                className="object-cover object-[left_bottom]"
-              />
-            </div>
-            <div
-              aria-hidden="true"
-              className="from-cream/85 via-cream/55 pointer-events-none absolute inset-0 bg-gradient-to-l to-transparent md:hidden"
-            />
-          </>
-        ) : (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 hidden w-[46%] items-end px-6 pt-28 pb-6 md:flex lg:px-10"
-          >
-            <div className="border-olive/30 bg-cream/20 text-ink-muted relative flex h-full w-full items-center justify-center rounded-2xl border border-dashed text-center">
-              <span className="border-olive/50 absolute start-3 top-3 size-5 border-s border-t" />
-              <span className="text-xs sm:text-sm">
-                جای تصویر هدر سوالات متداول
-              </span>
-              <span className="border-olive/50 absolute end-3 bottom-3 size-5 border-e border-b" />
-            </div>
-          </div>
-        )}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={HERO_MASK_STYLE}
+        >
+          <Image
+            src={FAQ_HERO_IMAGE}
+            alt=""
+            fill
+            loading="eager"
+            sizes="100vw"
+            className="object-cover object-[left_bottom]"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="from-cream/85 via-cream/55 pointer-events-none absolute inset-0 bg-gradient-to-l to-transparent md:hidden"
+        />
 
         <div className="relative mx-auto w-full max-w-6xl px-5 pt-28 pb-8 sm:px-8 md:pt-32 md:pb-10">
           <div className="me-auto w-full text-center md:w-[50%]">

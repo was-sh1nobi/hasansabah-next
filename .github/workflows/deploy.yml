@@ -1,0 +1,101 @@
+name: Build and deploy
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hasansabah-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PORT: ${{ vars.PORT || '3000' }}
+  NEXT_PUBLIC_BACKEND_URL: ${{ vars.NEXT_PUBLIC_BACKEND_URL }}
+  IMAGE_TAG: hasansabah-next:${{ github.sha }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Build production image
+        shell: bash
+        run: |
+          if [[ ! "$PORT" =~ ^[1-9][0-9]{0,4}$ ]] || (( PORT > 65535 )); then
+            echo "Set PORT to a number between 1 and 65535." >&2
+            exit 1
+          fi
+
+          docker build \
+            --build-arg "NEXT_PUBLIC_BACKEND_URL=$NEXT_PUBLIC_BACKEND_URL" \
+            --tag "$IMAGE_TAG" .
+
+      - name: Smoke test
+        shell: bash
+        run: |
+          container_id=$(docker run --detach \
+            --publish "127.0.0.1::$PORT" --env PORT "$IMAGE_TAG")
+          cleanup() {
+            local status=$?
+            if (( status != 0 )); then
+              docker logs "$container_id" || true
+            fi
+            docker rm --force "$container_id" >/dev/null || true
+          }
+          trap cleanup EXIT
+
+          address=$(docker port "$container_id" "$PORT/tcp")
+          curl --fail --silent --show-error --retry 20 --retry-connrefused \
+            --retry-delay 1 --max-time 5 "http://$address/" --output /dev/null
+          for path in /faq /contact /recipes /shop /images/heritage/contact-hero.webp; do
+            curl --fail --silent --show-error --max-time 5 \
+              "http://$address$path" --output /dev/null
+          done
+
+      - name: Ship image and deploy over SSH
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_PORT: ${{ vars.SSH_PORT || '22' }}
+        run: |
+          : "${SSH_HOST:?Set SSH_HOST in GitHub Actions secrets}"
+          : "${SSH_USER:?Set SSH_USER in GitHub Actions secrets}"
+          : "${SSH_PRIVATE_KEY:?Set SSH_PRIVATE_KEY in GitHub Actions secrets}"
+          : "${SSH_KNOWN_HOSTS:?Set SSH_KNOWN_HOSTS in GitHub Actions secrets}"
+          : "${NEXT_PUBLIC_BACKEND_URL:?Set NEXT_PUBLIC_BACKEND_URL in GitHub Actions variables}"
+
+          credentials=$(mktemp -d)
+          trap 'rm -rf "$credentials"' EXIT
+          umask 077
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$credentials/key"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$credentials/known_hosts"
+
+          remote=(
+            ssh -T -p "$SSH_PORT" -l "$SSH_USER" -i "$credentials/key"
+            -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=15
+            -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$credentials/known_hosts"
+            -- "$SSH_HOST"
+          )
+
+          docker image save "$IMAGE_TAG" | gzip -1 | "${remote[@]}" docker image load
+
+          head_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/master" --jq .object.sha)
+          if [[ "$head_sha" != "$GITHUB_SHA" ]]; then
+            echo "Skipping deployment because master has advanced."
+            exit 0
+          fi
+
+          "${remote[@]}" bash -s -- "$IMAGE_TAG" "$PORT" < scripts/deploy-container.sh

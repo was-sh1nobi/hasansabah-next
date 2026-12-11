@@ -63,8 +63,8 @@
 .preferences dd { font-size:.8rem; font-weight:700; }
 .editMethods { position:relative; z-index:1; display:flex; align-items:center; justify-content:center; gap:.75rem; width:fit-content; margin:1.5rem auto .5rem; border:1px solid #b59345; border-radius:.6rem; padding:.65rem 1.1rem; background:linear-gradient(110deg,#68713c,#354018); color:#ffefc3; font-size:.85rem; box-shadow:0 3px 4px #6b542325; }
 .editMethods svg { width:1.2rem; height:1.2rem; }
-.footerPlaceholder { display:flex; justify-content:center; align-items:center; gap:.5rem; min-height:2.5rem; border:1px dashed #ae955b60; border-radius:.6rem; color:#9b865b; font-size:.6rem; margin-top:1rem; }
-.footerPlaceholder svg { width:1.7rem; height:1.7rem; opacity:.6; }
+.riceLandscape { position:relative; aspect-ratio:3.5; overflow:hidden; border-radius:.6rem; margin-top:1rem; }
+.riceLandscape img { object-fit:cover; object-position:center 55%; }
 
 
 

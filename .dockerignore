@@ -13,3 +13,5 @@ coverage
 *.pem
 *.tsbuildinfo
 next-env.d.ts
+
+generated_images

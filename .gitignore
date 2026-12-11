@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local account database
 /.data/
+
+# Local generated image masters
+/generated_images/

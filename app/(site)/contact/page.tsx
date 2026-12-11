@@ -13,9 +13,8 @@ export const metadata: Metadata = {
     "ارتباط با دفتر مرکزی برند برنج حسن صباح در الموت قزوین؛ ثبت سؤال، پیشنهاد، مشاوره خرید و سفارش عمده.",
 };
 
-// Add image paths here when the hero photo and sidebar mountain sketch are ready.
-const CONTACT_HERO_IMAGE: string | undefined = undefined;
-const CONTACT_INFO_SKETCH: string | undefined = undefined;
+const CONTACT_HERO_IMAGE = "/images/heritage/contact-hero.webp";
+const CONTACT_INFO_SKETCH = "/images/heritage/alamut-sketch.webp";
 
 const HERO_MASK_STYLE = {
   maskImage:
@@ -34,41 +33,24 @@ export default function ContactPage() {
         aria-labelledby="contact-hero-title"
         className="relative flex min-h-[300px] w-full items-center overflow-hidden sm:min-h-[340px] lg:min-h-[390px]"
       >
-        {CONTACT_HERO_IMAGE ? (
-          <>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={HERO_MASK_STYLE}
-            >
-              <Image
-                src={CONTACT_HERO_IMAGE}
-                alt=""
-                fill
-                loading="eager"
-                sizes="100vw"
-                className="object-cover object-[left_bottom]"
-              />
-            </div>
-            <div
-              aria-hidden="true"
-              className="from-cream/85 via-cream/55 pointer-events-none absolute inset-0 bg-gradient-to-l to-transparent md:hidden"
-            />
-          </>
-        ) : (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 hidden w-[46%] items-end px-6 pt-28 pb-6 md:flex lg:px-10"
-          >
-            <div className="border-olive/30 bg-cream/20 text-ink-muted relative flex h-full w-full items-center justify-center rounded-2xl border border-dashed text-center">
-              <span className="border-olive/50 absolute start-3 top-3 size-5 border-s border-t" />
-              <span className="text-xs sm:text-sm">
-                جای تصویر هدر تماس با ما
-              </span>
-              <span className="border-olive/50 absolute end-3 bottom-3 size-5 border-e border-b" />
-            </div>
-          </div>
-        )}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={HERO_MASK_STYLE}
+        >
+          <Image
+            src={CONTACT_HERO_IMAGE}
+            alt=""
+            fill
+            loading="eager"
+            sizes="100vw"
+            className="object-cover object-[left_bottom]"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="from-cream/85 via-cream/55 pointer-events-none absolute inset-0 bg-gradient-to-l to-transparent md:hidden"
+        />
 
         <div className="relative mx-auto w-full max-w-6xl px-5 pt-28 pb-8 sm:px-8 md:pt-32 md:pb-10">
           <div className="me-auto w-full text-center md:w-[50%]">
@@ -206,35 +188,14 @@ export default function ContactPage() {
                 </li>
               </ul>
 
-              {/* Bottom mountain sketch slot */}
-              <div className="mt-6">
-                {CONTACT_INFO_SKETCH ? (
-                  <div className="relative aspect-[16/7] w-full overflow-hidden rounded-lg">
-                    <Image
-                      src={CONTACT_INFO_SKETCH}
-                      alt="طراحی کوهستان الموت"
-                      fill
-                      sizes="280px"
-                      className="object-contain object-bottom"
-                    />
-                  </div>
-                ) : (
-                  <div
-                    role="img"
-                    aria-label="جای تصویر کوهستان الموت"
-                    className="border-olive/30 bg-cream/20 text-ink-muted relative flex aspect-[16/7] w-full items-center justify-center rounded-lg border border-dashed px-3 text-center"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="border-olive/50 absolute start-2 top-2 size-3.5 border-s border-t"
-                    />
-                    <span className="text-xs">جای تصویر کوهستان الموت</span>
-                    <span
-                      aria-hidden="true"
-                      className="border-olive/50 absolute end-2 bottom-2 size-3.5 border-e border-b"
-                    />
-                  </div>
-                )}
+              <div className="relative mt-6 aspect-[16/7] w-full overflow-hidden rounded-lg">
+                <Image
+                  src={CONTACT_INFO_SKETCH}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 320px, 85vw"
+                  className="object-contain object-bottom mix-blend-multiply"
+                />
               </div>
             </div>
           </aside>

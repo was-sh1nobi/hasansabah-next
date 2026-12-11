@@ -12,9 +12,6 @@ import {
   type FaqIconName,
 } from "./faq.data";
 
-// Add image path here when the farmer-in-field sketch for the sidebar is ready.
-const SIDEBAR_SKETCH: string | undefined = undefined;
-
 function FaqIcon({ name, className }: { name: FaqIconName; className?: string }) {
   const props = {
     viewBox: "0 0 24 24",
@@ -345,35 +342,14 @@ export function FaqClient() {
               </ul>
             </nav>
 
-            {/* Bottom sidebar sketch slot */}
-            <div className="mt-5 hidden lg:block">
-              {SIDEBAR_SKETCH ? (
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
-                  <Image
-                    src={SIDEBAR_SKETCH}
-                    alt="کشاورز در شالیزار برنج الموت"
-                    fill
-                    sizes="240px"
-                    className="object-contain object-bottom"
-                  />
-                </div>
-              ) : (
-                <div
-                  role="img"
-                  aria-label="جای تصویر کشاورز در شالیزار"
-                  className="border-olive/30 bg-cream/20 text-ink-muted relative flex aspect-[4/3] w-full items-center justify-center rounded-lg border border-dashed px-3 text-center"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="border-olive/50 absolute start-2 top-2 size-3.5 border-s border-t"
-                  />
-                  <span className="text-xs">جای تصویر شالیزار</span>
-                  <span
-                    aria-hidden="true"
-                    className="border-olive/50 absolute end-2 bottom-2 size-3.5 border-e border-b"
-                  />
-                </div>
-              )}
+            <div className="relative mt-5 hidden aspect-[4/3] w-full overflow-hidden rounded-lg lg:block">
+              <Image
+                src="/images/heritage/faq-rice-farmer.webp"
+                alt="کشاورز در شالیزار الموت"
+                fill
+                sizes="240px"
+                className="object-cover"
+              />
             </div>
           </div>
         </aside>

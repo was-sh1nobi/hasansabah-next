@@ -21,9 +21,32 @@ docker build --build-arg NEXT_PUBLIC_BACKEND_URL=https://api.example.com -t hasa
 docker run -d --name hasansabah-next --restart unless-stopped -p 3000:3000 hasansabah-next
 ```
 
-In Coolify, select Dockerfile, set the container port to `3000`, and set
-`NEXT_PUBLIC_BACKEND_URL` as a build-time variable. Next.js embeds the value
-in the browser bundle, so rebuild the image when the backend URL changes.
+### GitHub Actions
+
+[Build and deploy](.github/workflows/deploy.yml) builds and smoke-tests the
+production Docker image on pull requests and pushes to `master`. A successful
+push to `master` transfers that image to the server over SSH and starts it.
+If the new container fails its readiness check, the script restores the
+previous container when one exists.
+
+Set these values under **Settings → Secrets and variables → Actions**.
+
+| Kind | Name | Value |
+| --- | --- | --- |
+| Variable | `PORT` | App port on the server, default `3000` |
+| Variable | `NEXT_PUBLIC_BACKEND_URL` | Public backend base URL, embedded during build |
+| Variable | `SSH_PORT` | Server SSH port, default `22` |
+| Secret | `SSH_HOST` | Server SSH hostname or IP |
+| Secret | `SSH_USER` | Deployment account with Docker access |
+| Secret | `SSH_PRIVATE_KEY` | Private key for that deployment account |
+| Secret | `SSH_KNOWN_HOSTS` | Verified server host key in OpenSSH known_hosts format |
+
+The GitHub runner must be able to reach SSH on the server. The server needs Bash
+and Docker and must support the image architecture built by the Ubuntu runner
+(`linux/amd64`). Point the host reverse proxy to `127.0.0.1:PORT` with the
+configured port. If you have server-only runtime variables, put them in
+`~/.config/hasansabah-next/runtime.env` under the deployment account. The
+deploy script supplies that file through Docker's `--env-file`.
 
 ## Development
 

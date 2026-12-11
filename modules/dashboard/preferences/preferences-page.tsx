@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { DashboardHeader } from "@/modules/dashboard/ui/dashboard-header";
 import { useState, type FormEvent } from "react";
@@ -15,11 +16,6 @@ import surface from "../ui/dashboard-surface.module.css";
 const icons = {
   shipping: "M3 5h11v12H3z M14 9h4l3 4v4h-7 M14 13h7 M9 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z M19 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",
   payment: "M3 5h18v14H3z M3 10h18 M7 14h3m-3 2h2",
-  "iran-post": "M3 6h12v10H3z M15 9h3l3 4v3h-6 M8 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z M20 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",
-  chapar: "m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z M4 7.5l8 4.5 8-4.5M12 12v9 M8 5.3l8 4.5",
-  online: "M3 5h18v14H3z M3 10h18 M7 15h4",
-  "card-to-card": "M3 11h13v9H3z M3 14h13 M8 8V4h13v10h-2 M8 7h13",
-  sheba: "m3 9 9-5 9 5H3z M5 19h14 M7 10v6m5-6v6m5-6v6",
   home: "m3 11 9-7 9 7 M6 10v10h12V10 M10 20v-6h4v6",
   arrow: "M5 12h14 m-6-6 6 6-6 6",
 };
@@ -39,6 +35,7 @@ type MethodOption<Value extends ChoiceIcon> = {
   value: Value;
   title: string;
   description: string;
+  artwork: string;
 };
 
 function MethodChoices<Value extends ChoiceIcon>({
@@ -68,7 +65,7 @@ function MethodChoices<Value extends ChoiceIcon>({
         </span>
       </div>
       <div className="grid gap-2.5">
-        {options.map(({ value, title, description }) => (
+        {options.map(({ value, title, description, artwork }) => (
           <label key={value} className={styles.method}>
             <input
               type="radio"
@@ -82,8 +79,8 @@ function MethodChoices<Value extends ChoiceIcon>({
               <span className="font-display block text-lg leading-tight text-olive-dark sm:text-2xl">{title}</span>
               <span className="mt-1 block text-xs leading-5 text-ink-muted sm:text-sm">{description}</span>
             </span>
-            <span aria-hidden="true" data-method={value} className={styles.placeholder}>
-              <Icon name={value} className="size-5 sm:size-8" />
+            <span className={styles.methodArtwork}>
+              <Image src={artwork} alt="" fill sizes="72px" />
             </span>
           </label>
         ))}

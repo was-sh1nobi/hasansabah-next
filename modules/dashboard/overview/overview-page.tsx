@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { RecentOrders } from "@/modules/dashboard/ui/recent-orders";
 import { OrderStats } from "@/modules/dashboard/ui/order-stats";
@@ -18,7 +19,6 @@ const icons = {
   user: "M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M3 21v-2a7 7 0 0 1 7-7h4a7 7 0 0 1 7 7v2H3",
   card: "M3 5h18v14H3z M3 10h18 M7 15h4",
   edit: "m4 16 12-12 4 4L8 20H4v-4Z M13 7l4 4",
-  landscape: "m2 20 7-12 5 7 3-4 5 9H2Z M15 5h4v5h-4z M14 5V3m3 2V3m3 2V3",
 };
 function Icon({ name }: { name: keyof typeof icons }) {
   return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={icons[name]} /></svg>;
@@ -57,7 +57,14 @@ function DashboardView({ profile, orders, preferences }: DashboardData) {
               <div><span className={styles.methodIcon}><Icon name="card" /></span><dt><strong>روش پرداخت</strong><small>روش پرداخت منتخب شما</small></dt><dd>{payment?.title ?? "انتخاب نشده"}</dd></div>
             </dl>
             <Link href="/dashboard/preferences" className={styles.editMethods}><Icon name="edit" />ویرایش روش‌ها <span aria-hidden="true">‹</span></Link>
-            <div className={styles.footerPlaceholder} role="img" aria-label="جای تصویر تزئینی شالیزار"><Icon name="landscape" /><span>تصویر شالیزار</span></div>
+            <div className={styles.riceLandscape}>
+              <Image
+                src="/images/heritage/overview-rice-fields.webp"
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 440px, 90vw"
+              />
+            </div>
           </div>
         </section>
       </div>

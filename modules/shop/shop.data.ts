@@ -1,8 +1,7 @@
 import type { ShopProduct } from "./shop.types";
 
-// Add each product's public image URL to `image` when the photos are ready.
 export const SHOP_PRODUCTS: ShopProduct[] = [
-  { id: "local-5", name: "برنج محلی حسن صباح", weightLabel: "بسته ۵ کیلوگرم" },
+  { id: "local-5", name: "برنج محلی حسن صباح", weightLabel: "بسته ۵ کیلوگرم", image: "/images/heritage/rice-5kg.webp" },
   {
     id: "hashemi-10",
     name: "برنج هاشمی حسن صباح",

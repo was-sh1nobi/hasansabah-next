@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { OrderStats } from "@/modules/dashboard/ui/order-stats";
 import { DashboardHeader } from "@/modules/dashboard/ui/dashboard-header";
@@ -80,7 +81,7 @@ function OrdersView({ orders }: DashboardData) {
             <thead><tr>{["کد سفارش", "محصولات", "مبلغ کل", "روش ارسال", "وضعیت سفارش", "تاریخ ثبت", "عملیات"].map((label) => <th key={label} scope="col">{label}</th>)}</tr></thead>
             <tbody>{visible.map((order) => {
               const state = statuses.find((item) => item.value === order.status)!;
-              return <tr key={order.id}><td><bdi className={styles.code}>#{order.id}</bdi></td><td><div className={styles.product}><span className={styles.productPlaceholder} role="img" aria-label="جای تصویر محصول"><Icon name="box" /></span><span><strong>{order.items?.[0]?.name ?? "محصولات سفارش"}</strong><small>{order.items?.map((item) => `${item.weight} × ${number.format(item.quantity)}`).join("، ") ?? "جزئیات محصول ثبت نشده"}</small></span></div></td><td className={styles.amount}>{number.format(order.total)} <small>تومان</small></td><td><Shipping order={order} /></td><td><span className={styles.badge} data-status={order.status}><Icon name={state.icon} />{state.label}</span></td><td><time dateTime={order.date}>{date.format(new Date(order.date))}</time></td><td><button className={styles.detailsButton} aria-expanded={opened === order.id} aria-controls="order-details" onClick={() => setOpened(opened === order.id ? null : order.id)}>جزئیات ‹</button></td></tr>;
+              return <tr key={order.id}><td><bdi className={styles.code}>#{order.id}</bdi></td><td><div className={styles.product}><span className={styles.productArtwork}><Image src="/images/heritage/order-rice.webp" alt="" fill sizes="42px" /></span><span><strong>{order.items?.[0]?.name ?? "محصولات سفارش"}</strong><small>{order.items?.map((item) => `${item.weight} × ${number.format(item.quantity)}`).join("، ") ?? "جزئیات محصول ثبت نشده"}</small></span></div></td><td className={styles.amount}>{number.format(order.total)} <small>تومان</small></td><td><Shipping order={order} /></td><td><span className={styles.badge} data-status={order.status}><Icon name={state.icon} />{state.label}</span></td><td><time dateTime={order.date}>{date.format(new Date(order.date))}</time></td><td><button className={styles.detailsButton} aria-expanded={opened === order.id} aria-controls="order-details" onClick={() => setOpened(opened === order.id ? null : order.id)}>جزئیات ‹</button></td></tr>;
             })}</tbody>
           </table>
         </div>
