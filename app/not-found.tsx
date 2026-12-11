@@ -13,7 +13,7 @@ function NotFoundContent() {
     >
       <div className="h-fit md:h-200 w-200 max-w-full">
         <Image
-          src="/side-pics/404page.png"
+          src="/side-pics/404page.webp"
           alt="404 side picture"
           width={1374}
           height={1145}

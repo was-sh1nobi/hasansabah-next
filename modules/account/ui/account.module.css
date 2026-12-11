@@ -45,7 +45,7 @@
 .castle {
   height: 6rem;
   margin-inline: -1.15rem;
-  background: url("/side-pics/about-pp.png") center 23% / 100% auto no-repeat;
+  background: url("/side-pics/about-pp.webp") center 23% / 100% auto no-repeat;
   filter: sepia(1) saturate(.65);
   mix-blend-mode: multiply;
   mask-image: linear-gradient(to bottom, transparent, #000 22% 76%, transparent);

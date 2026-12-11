@@ -12,7 +12,7 @@ import { HomepageOrnament } from "./homepage.divider";
  * irregular paper edge, so it is never cropped.
  */
 
-const STORY_IMAGE = "/side-pics/about-pp.png";
+const STORY_IMAGE = "/side-pics/about-pp.webp";
 
 export function HomepageStory() {
   return (

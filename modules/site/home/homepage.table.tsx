@@ -8,7 +8,7 @@ export function HomepageTable() {
       <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
         <div className="-mx-6 flex items-center justify-center md:-mx-10 lg:me-0">
           <Image
-            src="/side-pics/under-about.png"
+            src="/side-pics/under-about.webp"
             alt="سفره ایرانی برای لحظه‌های دور هم بودن"
             width={1568}
             height={1003}

@@ -7,7 +7,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     id: "hashemi-10",
     name: "برنج هاشمی حسن صباح",
     weightLabel: "بسته ۱۰ کیلوگرم",
-    image: "/products-pic/10kg-org.png",
+    image: "/products-pic/10kg-org.webp",
   },
   {
     id: "local-20",

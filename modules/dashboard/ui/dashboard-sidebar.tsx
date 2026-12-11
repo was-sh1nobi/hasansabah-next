@@ -25,7 +25,7 @@ export function DashboardSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="sticky top-0 flex h-svh flex-col overflow-y-auto border-e border-gold/45 bg-olive-dark bg-[url('/backgrounds/footer/main-foot-bg.png')] bg-cover bg-center px-2 py-4 text-cream sm:px-5 sm:py-7">
+    <aside className="sticky top-0 flex h-svh flex-col overflow-y-auto border-e border-gold/45 bg-olive-dark bg-[url('/backgrounds/footer/main-foot-bg.webp')] bg-cover bg-center px-2 py-4 text-cream sm:px-5 sm:py-7">
       <Link href="/" className="mx-auto block rounded-lg px-1 text-center sm:px-4" aria-label="حسن صباح، بازگشت به سایت">
         <span className="font-display block text-lg leading-tight sm:text-3xl">حسن صباح</span>
         <span className="mt-1 block text-[10px] text-cream/75 sm:text-sm">پنل کاربری</span>

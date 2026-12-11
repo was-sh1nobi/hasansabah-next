@@ -9,24 +9,24 @@ type Feature = {
   imageClass: string;
 };
 
-// RTL reading order places third.png on the right and first.png on the left.
+// RTL reading order places third.webp on the right and first.webp on the left.
 const FEATURES: Feature[] = [
   {
     title: "کیفیت ممتاز",
     subtitle: "از دل طبیعت",
-    image: "third.png",
+    image: "third.webp",
     imageClass: "max-w-64 lg:max-w-72",
   },
   {
     title: "مزرعه‌های کوهستانی",
     subtitle: "در دامنه‌های الموت",
-    image: "second.png",
+    image: "second.webp",
     imageClass: "max-w-80 lg:max-w-96",
   },
   {
     title: "بدون مواد افزودنی",
     subtitle: "طبیعی و سالم",
-    image: "first.png",
+    image: "first.webp",
     imageClass: "max-w-64 lg:max-w-72",
   },
 ];

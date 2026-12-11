@@ -16,7 +16,7 @@ export default function ShopPage() {
       dir="rtl"
       lang="fa"
     >
-      <ShopHero image="/side-pics/dokan-side.png" />
+      <ShopHero image="/side-pics/dokan-side.webp" />
       <ShopCatalog />
     </main>
   );

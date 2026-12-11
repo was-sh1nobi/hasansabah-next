@@ -22,7 +22,7 @@ export function RecipesHero() {
         style={HERO_MASK_STYLE}
       >
         <Image
-          src="/backgrounds/recipe-rice-hero.png"
+          src="/backgrounds/recipe-rice-hero.webp"
           alt=""
           fill
           loading="eager"

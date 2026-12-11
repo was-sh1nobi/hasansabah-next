@@ -8,7 +8,7 @@ import { SiteBrand } from "./site-brand";
  *
  * Layout is RTL: the brand sits at the inline start, quick links and contact
  * follow. The band is painted straight onto the olive paper texture
- * (`/backgrounds/footer/main-foot-bg.png`) so it reads as one dark closing
+ * (`/backgrounds/footer/main-foot-bg.webp`) so it reads as one dark closing
  * surface instead of fighting the sand background above it.
  */
 
@@ -21,7 +21,7 @@ const CONTACT = {
 export function SiteFooter() {
   return (
     <footer className="relative">
-      <div className="bg-olive-dark text-cream bg-[url('/backgrounds/footer/main-foot-bg.png')] bg-cover bg-center bg-no-repeat">
+      <div className="bg-olive-dark text-cream bg-[url('/backgrounds/footer/main-foot-bg.webp')] bg-cover bg-center bg-no-repeat">
         <div className="mx-auto max-w-7xl px-6 pt-12 pb-8 md:px-10 md:pt-14 md:pb-10">
           <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8">
             <div>
