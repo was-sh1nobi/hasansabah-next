@@ -1,0 +1,15 @@
+.git
+.next
+node_modules
+out
+build
+coverage
+.env*
+.data
+.aws
+.agents
+.codex
+.idea
+*.pem
+*.tsbuildinfo
+next-env.d.ts

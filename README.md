@@ -11,6 +11,20 @@ for Next.js routes and layouts and `modules/` for feature code:
 
 Static images, fonts, and other public assets live in `public/`.
 
+## Docker deployment
+
+Build from the repository root with the backend URL reachable by the browser.
+The build needs access to the package registry and Google Fonts.
+
+```bash
+docker build --build-arg NEXT_PUBLIC_BACKEND_URL=https://api.example.com -t hasansabah-next .
+docker run -d --name hasansabah-next --restart unless-stopped -p 3000:3000 hasansabah-next
+```
+
+In Coolify, select Dockerfile, set the container port to `3000`, and set
+`NEXT_PUBLIC_BACKEND_URL` as a build-time variable. Next.js embeds the value
+in the browser bundle, so rebuild the image when the backend URL changes.
+
 ## Development
 
 Run `bun install`, then `bun run dev`. The app is available at
