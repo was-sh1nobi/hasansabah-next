@@ -1,0 +1,13 @@
+.progress { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:.3rem .85rem .6rem; padding:0; list-style:none; }
+.progress li { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; color:#a29471; gap:.4rem; }
+.progress li:not(:last-child)::after { content:""; position:absolute; inset-inline-start:50%; top:.9rem; width:100%; height:2px; background:#cbb990; }
+.progress li[data-complete=true]:not([data-current=true])::after { background:#6b7939; }
+.progress li > span { z-index:1; display:grid; place-items:center; width:1.8rem; height:1.8rem; border:1px solid #c1a876; border-radius:50%; background:#ecdfc3; }
+.progress svg { width:1.1rem; height:1.1rem; }
+.progress li[data-complete=true] { color:#4b562c; }
+.progress li[data-complete=true] > span { background:#657537; color:#fff1cf; border-color:#d4be85; }
+.progress li[data-current=true] > span { outline:2px solid #a9ac6e; outline-offset:2px; }
+.progress small { font-size:.6rem; }
+.progress time { font-size:.55rem; color:#84734d; }
+.cancelled { padding:1rem; color:#91492b; font-size:.8rem; }
+@media (width < 40rem) { .progress { margin-inline:.3rem; } .progress small { font-size:.55rem; } }

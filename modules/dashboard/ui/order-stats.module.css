@@ -1,0 +1,10 @@
+.stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
+.stat { display:flex; align-items:center; gap:.75rem; border:1px solid #b88a4e80; border-radius:1.2rem; background:#fff0d3a6; padding:1.1rem .85rem; box-shadow:0 3px 8px #8055260a; }
+.stat[data-active=true] { border-color:#71764599; background:#b7bc7840; }
+.stat dt { font-size:.75rem; font-weight:700; }
+.stat dd { font-size:1.8rem; line-height:1.3; font-weight:800; color:#424a24; }
+.medallion { display:grid; place-items:center; flex-shrink:0; width:2.8rem; height:2.8rem; border:3px double #c49a5699; border-radius:50%; color:#b2863e; background:#efd49c38; }
+.medallion svg { width:1.5rem; height:1.5rem; }
+.stat[data-active=true] .medallion { color:#60683b; border-color:#78814c77; }
+@media (width < 80rem) { .stats { gap:.6rem; } .stat { flex-direction:column; text-align:center; gap:.4rem; padding:.8rem .4rem; } }
+@media (width < 40rem) { .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } .stat { flex-direction:row; text-align:right; padding:.7rem; } .medallion { width:2rem; height:2rem; } .medallion svg { width:1.1rem; } .stat dt { font-size:.65rem; } .stat dd { font-size:1.4rem; } }

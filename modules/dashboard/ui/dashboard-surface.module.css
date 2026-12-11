@@ -1,0 +1,67 @@
+.page {
+  position: relative;
+  isolation: isolate;
+}
+
+.landscape {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: -5.75rem;
+  inset-inline-end: -1rem;
+  width: min(74%, 52rem);
+  height: 16.5rem;
+  pointer-events: none;
+  background: url("/backgrounds/homepage/hero.bg.webp") 20% 27% / cover no-repeat;
+  mask-image:
+    linear-gradient(to right, transparent, #000 4% 24%, #0008 58%, transparent 92%),
+    linear-gradient(to bottom, transparent, #000 8% 42%, transparent 100%);
+  mask-composite: intersect;
+  opacity: .8;
+}
+
+.frame {
+  --corners: polygon(
+    1.15rem 0, calc(100% - 1.15rem) 0, 100% 1.15rem,
+    100% calc(100% - 1.15rem), calc(100% - 1.15rem) 100%,
+    1.15rem 100%, 0 calc(100% - 1.15rem), 0 1.15rem
+  );
+  position: relative;
+  isolation: isolate;
+  filter: drop-shadow(0 3px 4px #5c3b2326);
+}
+
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  clip-path: var(--corners);
+}
+
+.frame::before {
+  background: #ad7d42;
+}
+
+.frame::after {
+  inset: 1px;
+  background:
+    linear-gradient(#fae9cdeb, #fae9cdeb),
+    url("/backgrounds/bg.webp") center / cover;
+  box-shadow: inset 0 0 0 4px #e3bf89, inset 0 0 0 5px #ad7d428c;
+}
+
+@media (width >= 70rem) {
+  .landscape { inset-inline-end: -2.75rem; }
+}
+
+@media (width < 40rem) {
+  .landscape {
+    inset-block-start: -4rem;
+    width: calc(100% + 1rem);
+    height: 11rem;
+    opacity: .38;
+  }
+
+}

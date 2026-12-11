@@ -1,0 +1,79 @@
+.panelGrid {
+  display: grid;
+  gap: 1rem;
+}
+
+.method {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .6rem;
+  min-height: 5rem;
+  border: 1px solid #9274464d;
+  border-radius: 1rem;
+  background: #fff3dc35;
+  padding: .65rem .75rem;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.method:hover {
+  border-color: #72754c;
+}
+
+.method:has(:checked) {
+  border-color: #535a35;
+  background: #7e81512b;
+}
+
+.method:has(:focus-visible) {
+  outline: 2px solid #535a35;
+  outline-offset: 3px;
+}
+
+.method:has(:disabled) {
+  cursor: wait;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  width: clamp(2.1rem, 5vw, 4.5rem);
+  aspect-ratio: 1.22;
+  border-radius: .75rem;
+  background: #d7bc8890;
+  color: #71501f;
+}
+
+.placeholder[data-method="chapar"],
+.placeholder[data-method="card-to-card"] {
+  background: #c58f6945;
+  color: #7a492e;
+}
+
+.placeholder[data-method="online"],
+.placeholder[data-method="sheba"] {
+  background: #a4a46748;
+  color: #4a542e;
+}
+
+@media (width >= 70rem) {
+  .panelGrid {
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .method {
+    gap: .85rem;
+    min-height: 6rem;
+    padding-inline: 1rem;
+  }
+
+}
+
+@media (width < 40rem) {
+  .method {
+    gap: .4rem;
+    padding-inline: .5rem;
+  }
+}
