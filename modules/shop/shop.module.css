@@ -193,8 +193,7 @@
   cursor: default;
 }
 
-.chips,
-.weights {
+.chips {
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem;
@@ -204,21 +203,15 @@
   padding-block-start: 0.4rem;
 }
 
-.chips button,
-.weights button {
+.chips button {
   padding: 0.2rem 0.4rem;
-  border: 1px solid #cfbea0;
+  border: 1px solid #b6a17b;
   border-radius: 0.36rem;
   color: #514430;
   font-size: 0.72rem;
   line-height: 1.4;
   cursor: pointer;
-}
-
-.chips button,
-.weights button[aria-pressed="true"] {
   background: #eaddc4;
-  border-color: #b6a17b;
 }
 
 .filterGroup {
@@ -259,17 +252,13 @@
   transform: rotate(225deg);
 }
 
-.options,
-.weights {
-  margin-block-start: 0.55rem;
-}
-
 .options {
   display: grid;
   gap: 0.35rem;
+  margin-block-start: 0.55rem;
 }
 
-.options label,
+.option,
 .available {
   display: flex;
   align-items: center;
@@ -277,12 +266,11 @@
   cursor: pointer;
 }
 
-.options small {
+.option small {
   margin-inline-start: auto;
   color: #665942;
 }
 
-.options input,
 .available input {
   flex: none;
   accent-color: #596141;

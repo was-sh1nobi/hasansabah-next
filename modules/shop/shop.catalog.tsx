@@ -70,6 +70,7 @@ export function ShopCatalog() {
         onQueryChange={setQuery}
         facets={facets}
         onToggle={toggleFacet}
+        onWeightChange={(weight) => setFacets((current) => ({ ...current, weight: weight ? [weight] : [] }))}
         price={price}
         onPriceChange={setPrice}
         hasPrices={hasPrices}

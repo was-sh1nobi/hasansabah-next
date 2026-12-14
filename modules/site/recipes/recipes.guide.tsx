@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
 
+import { RadioPillGroup } from "@/modules/shared/ui/radio-pill-group/radio-pill-group";
 import { cn } from "@/modules/shared/utils/cn";
 
 import {
@@ -11,7 +12,6 @@ import {
   RICE_TYPES,
   SERVING_STYLES,
   getRecipe,
-  type Option,
   type RiceTypeId,
   type ServingStyleId,
 } from "./recipes.data";
@@ -39,67 +39,6 @@ function RecipeImage({
         className="border-none object-contain outline-none"
       />
     </div>
-  );
-}
-
-function RadioPillGroup<T extends string>({
-  name,
-  legend,
-  options,
-  value,
-  onChange,
-}: {
-  name: string;
-  legend: string;
-  options: Option<T>[];
-  value: T;
-  onChange: (next: T) => void;
-}) {
-  return (
-    <fieldset className="min-w-0">
-      <legend className="text-ink mx-auto mb-4 text-center text-lg font-bold sm:text-xl">
-        {legend}
-      </legend>
-      <div className="mx-auto flex max-w-[260px] flex-col gap-2.5">
-        {options.map((opt) => {
-          const checked = opt.id === value;
-          return (
-            <label
-              key={opt.id}
-              className={cn(
-                "has-[:focus-visible]:ring-olive-dark/50 relative flex cursor-pointer items-center justify-center rounded-full border px-10 py-2 text-sm font-medium transition-colors select-none has-[:focus-visible]:ring-2 sm:text-[15px]",
-                checked
-                  ? "border-olive-dark/45 bg-olive/28 text-ink"
-                  : "border-olive-dark/25 bg-cream/35 text-ink/85 hover:bg-cream/60",
-              )}
-            >
-              <input
-                type="radio"
-                name={name}
-                value={opt.id}
-                checked={checked}
-                onChange={() => onChange(opt.id)}
-                className="sr-only"
-              />
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "absolute start-3.5 flex size-4 items-center justify-center rounded-full transition-colors",
-                  checked
-                    ? "bg-olive-dark"
-                    : "border-olive-dark/45 border bg-transparent",
-                )}
-              >
-                {checked && (
-                  <span className="bg-cream size-1.5 rounded-full" />
-                )}
-              </span>
-              <span>{opt.label}</span>
-            </label>
-          );
-        })}
-      </div>
-    </fieldset>
   );
 }
 

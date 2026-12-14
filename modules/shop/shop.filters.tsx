@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Checkbox } from "@/modules/shared/ui/checkbox/checkbox";
+import { RadioPillGroup } from "@/modules/shared/ui/radio-pill-group/radio-pill-group";
 import type { RangeValue } from "@/modules/shared/ui/range-slider/range-slider";
 import { SHOP_FILTER_GROUPS, SHOP_PRICE_RANGE, SHOP_PRODUCTS } from "./shop.data";
 import { ShopIcon } from "./shop.icons";
@@ -13,6 +15,7 @@ type Props = {
   onQueryChange: (value: string) => void;
   facets: ShopFacets;
   onToggle: (name: ShopFacet, value: string) => void;
+  onWeightChange: (value: string) => void;
   price: RangeValue;
   onPriceChange: (value: RangeValue) => void;
   hasPrices: boolean;
@@ -54,19 +57,23 @@ export function ShopFilters(props: Props) {
           <details className={styles.filterGroup} open key={name}>
             <summary>{title}</summary>
             {name === "weight" ? (
-              <div className={styles.weights}>
-                {options.map(({ value, label }) => (
-                  <button type="button" key={value} aria-pressed={props.facets[name].includes(value)} onClick={() => props.onToggle(name, value)}>{label}</button>
-                ))}
+              <div className={styles.options}>
+                <RadioPillGroup
+                  compact
+                  name="shop-weight"
+                  legend={title}
+                  options={[{ id: "", label: "همه" }, ...options.map(({ value, label }) => ({ id: value, label }))]}
+                  value={props.facets.weight[0] ?? ""}
+                  onChange={props.onWeightChange}
+                />
               </div>
             ) : (
               <div className={styles.options}>
                 {options.map(({ value, label }) => (
-                  <label key={value}>
-                    <input type="checkbox" checked={props.facets[name].includes(value)} onChange={() => props.onToggle(name, value)} />
-                    <span>{label}</span>
+                  <div className={styles.option} key={value}>
+                    <Checkbox label={label} name={name} value={value} checked={props.facets[name].includes(value)} onChange={() => props.onToggle(name, value)} />
                     <small>{number.format(SHOP_PRODUCTS.filter((product) => product[name] === value).length)}</small>
-                  </label>
+                  </div>
                 ))}
               </div>
             )}
