@@ -1,67 +1,83 @@
-"use client";
-
-import { Checkbox } from "@/modules/shared/ui/checkbox/checkbox";
-
-import { SHOP_FILTER_GROUPS } from "./shop.data";
+import { useState } from "react";
+import type { RangeValue } from "@/modules/shared/ui/range-slider/range-slider";
+import { SHOP_FILTER_GROUPS, SHOP_PRICE_RANGE, SHOP_PRODUCTS } from "./shop.data";
 import { ShopIcon } from "./shop.icons";
 import { ShopPriceFilter } from "./shop.price-filter";
+import styles from "./shop.module.css";
 
-export function ShopFilters() {
+export type ShopFacet = (typeof SHOP_FILTER_GROUPS)[number]["name"];
+export type ShopFacets = Record<ShopFacet, string[]>;
+
+type Props = {
+  query: string;
+  onQueryChange: (value: string) => void;
+  facets: ShopFacets;
+  onToggle: (name: ShopFacet, value: string) => void;
+  price: RangeValue;
+  onPriceChange: (value: RangeValue) => void;
+  hasPrices: boolean;
+  availableOnly: boolean;
+  onAvailableChange: (value: boolean) => void;
+  hasFilters: boolean;
+  onClear: () => void;
+};
+
+const number = new Intl.NumberFormat("fa-IR");
+
+export function ShopFilters(props: Props) {
+  const [expanded, setExpanded] = useState(false);
+
   return (
-    <aside
-      className="border-olive/30 border-b pb-6 lg:border-e lg:border-b-0 lg:pe-4 lg:pb-0 min-[75rem]:pe-6"
-      aria-labelledby="shop-filters-title"
-    >
-      <details open className="group/filters">
-        <summary className="focus-visible:outline-olive flex cursor-pointer list-none items-center justify-between focus-visible:outline-2 focus-visible:outline-offset-4 lg:block [&::-webkit-details-marker]:hidden">
-          <h2
-            id="shop-filters-title"
-            className="font-display text-3xl leading-[1.4]"
-          >
-            فیلتر محصولات
-          </h2>
-          <span
-            className="me-2 block size-2 rotate-45 border-e border-b group-open/filters:rotate-225 lg:hidden"
-            aria-hidden="true"
-          />
-        </summary>
-        <form
-          className="mt-4 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 sm:gap-6 lg:block"
-          onSubmit={(event) => event.preventDefault()}
-        >
-          <label className="bg-cream/30 focus-within:bg-cream/55 col-span-full flex items-center gap-2 rounded-full border-none px-3.5 py-2.5 transition-colors duration-160 outline-none">
-            <span className="sr-only">جستجو در محصولات</span>
-            <input
-              type="search"
-              name="search"
-              placeholder="جستجو در محصولات…"
-              className="placeholder:text-ink-muted w-full min-w-0 appearance-none border-none bg-transparent text-base leading-[1.8] shadow-none outline-none placeholder:opacity-100 focus-visible:outline-none sm:text-sm [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden [&::-webkit-search-results-button]:hidden [&::-webkit-search-results-decoration]:hidden"
-            />
-            <ShopIcon name="search" />
-          </label>
-          {SHOP_FILTER_GROUPS.map((group) => (
-            <fieldset
-              className="border-olive/35 m-0 w-full min-w-0 border-0 border-t p-0 lg:mt-6"
-              key={group.name}
-            >
-              <legend className="font-display pe-3 text-[22px] sm:text-[23px]">
-                {group.title}
-              </legend>
-              <div className="mt-2 grid gap-2 text-[15px]">
-                {group.options.map((option) => (
-                  <Checkbox
-                    key={option.value}
-                    name={group.name}
-                    value={option.value}
-                    label={option.label}
-                  />
+    <aside className={styles.filters} aria-label="فیلتر محصولات">
+      <button type="button" className={styles.filtersToggle} aria-expanded={expanded} aria-controls="shop-filters" onClick={() => setExpanded(!expanded)}>فیلتر محصولات</button>
+      <div id="shop-filters" className={styles.filtersBody} data-expanded={expanded}>
+        <label className={styles.search}>
+          <ShopIcon name="search" />
+          <input type="search" value={props.query} placeholder="جست‌وجو در محصولات…" aria-label="جست‌وجو در محصولات" onChange={(event) => props.onQueryChange(event.target.value)} />
+        </label>
+        <div className={styles.activeFilters}>
+          <div className={styles.filterHeading}>
+            <strong>فیلترهای فعال</strong>
+            <button type="button" onClick={props.onClear} disabled={!props.hasFilters}>پاک کردن همه</button>
+          </div>
+          <div className={styles.chips}>
+            {SHOP_FILTER_GROUPS.flatMap(({ name, options }) => options.filter(({ value }) => props.facets[name].includes(value)).map(({ value, label }) => (
+              <button type="button" key={`${name}-${value}`} onClick={() => props.onToggle(name, value)} aria-label={`حذف فیلتر ${label}`}>{label} <span aria-hidden="true">×</span></button>
+            )))}
+            {props.availableOnly && <button type="button" onClick={() => props.onAvailableChange(false)} aria-label="حذف فیلتر کالاهای قابل سفارش">قابل سفارش <span aria-hidden="true">×</span></button>}
+            {(props.price[0] !== SHOP_PRICE_RANGE.min || props.price[1] !== SHOP_PRICE_RANGE.max) && (
+              <button type="button" onClick={() => props.onPriceChange([SHOP_PRICE_RANGE.min, SHOP_PRICE_RANGE.max])} aria-label="حذف فیلتر محدوده قیمت">محدوده قیمت <span aria-hidden="true">×</span></button>
+            )}
+          </div>
+        </div>
+        {SHOP_FILTER_GROUPS.map(({ name, title, options }) => (
+          <details className={styles.filterGroup} open key={name}>
+            <summary>{title}</summary>
+            {name === "weight" ? (
+              <div className={styles.weights}>
+                {options.map(({ value, label }) => (
+                  <button type="button" key={value} aria-pressed={props.facets[name].includes(value)} onClick={() => props.onToggle(name, value)}>{label}</button>
                 ))}
               </div>
-            </fieldset>
-          ))}
-          <ShopPriceFilter />
-        </form>
-      </details>
+            ) : (
+              <div className={styles.options}>
+                {options.map(({ value, label }) => (
+                  <label key={value}>
+                    <input type="checkbox" checked={props.facets[name].includes(value)} onChange={() => props.onToggle(name, value)} />
+                    <span>{label}</span>
+                    <small>{number.format(SHOP_PRODUCTS.filter((product) => product[name] === value).length)}</small>
+                  </label>
+                ))}
+              </div>
+            )}
+          </details>
+        ))}
+        <ShopPriceFilter value={props.price} onChange={props.onPriceChange} available={props.hasPrices} />
+        <label className={styles.available}>
+          <input type="checkbox" role="switch" checked={props.availableOnly} onChange={(event) => props.onAvailableChange(event.target.checked)} />
+          فقط کالاهای قابل سفارش
+        </label>
+      </div>
     </aside>
   );
 }

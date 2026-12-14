@@ -39,13 +39,12 @@
   position: relative;
   width: clamp(2.4rem, 7vw, 4.5rem);
   aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: .6rem;
-  mix-blend-mode: multiply;
 }
 
 .methodArtwork img {
+  border: none;
   object-fit: contain;
+  outline: none;
 }
 
 @media (width >= 70rem) {

@@ -1,0 +1,264 @@
+.page {
+  width: min(74.5rem, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: clamp(7rem, 11vw, 9.5rem) clamp(2.5rem, 5vw, 4.5rem);
+  color: #342d20;
+}
+
+.intro {
+  margin-block-end: clamp(1.05rem, 2.4vw, 1.8rem);
+  text-align: center;
+}
+
+.intro h1 {
+  color: #303823;
+  font-size: clamp(1.65rem, 3.2vw, 2.7rem);
+  font-weight: 850;
+  line-height: 1.35;
+}
+
+.divider {
+  margin-block: 0.3rem 0.4rem;
+  color: #ac854b;
+}
+
+.intro p,
+.formHeading p {
+  color: #594b35;
+  font-size: clamp(0.78rem, 1.25vw, 0.91rem);
+  line-height: 1.7;
+}
+
+.layout {
+  display: grid;
+  align-items: start;
+  gap: clamp(0.9rem, 2.3vw, 1.6rem);
+}
+
+.formPanel,
+.office,
+.infoCard {
+  border: 1px solid #c5a170;
+  border-radius: 0.68rem;
+  background: #faedd3;
+}
+
+.formPanel {
+  min-width: 0;
+  padding: clamp(0.85rem, 2.4vw, 1.7rem);
+  background: linear-gradient(150deg, #fbefd5, #f8e9ca);
+  box-shadow: 0 4px 12px #825e3030;
+}
+
+.formHeading {
+  margin-block-end: 0.85rem;
+  text-align: center;
+}
+
+.formHeading h2 {
+  margin-block-end: 0.18rem;
+  color: #343c26;
+  font-size: clamp(1.12rem, 1.6vw, 1.42rem);
+  font-weight: 850;
+}
+
+.form {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.field,
+.fieldPair {
+  display: grid;
+  min-width: 0;
+}
+
+.field {
+  gap: 0.22rem;
+  color: #392f20;
+  font-size: 0.77rem;
+  font-weight: 750;
+}
+
+.fieldPair {
+  gap: 0.65rem;
+}
+
+.field :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.2rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid #baa0779e;
+  border-radius: 0.43rem;
+  background: #fdf2dcbf;
+  box-shadow: inset 0 1px 2px #94734816;
+  color: #302719;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.field :is(input, textarea)::placeholder {
+  color: #76664e;
+  opacity: 1;
+}
+
+.field textarea {
+  min-height: 4.8rem;
+  resize: vertical;
+}
+
+.submit {
+  display: flex;
+  min-height: 2.35rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.7rem;
+  border-radius: 0.43rem;
+  background: #333d23;
+  color: #fff1d2;
+  font-size: 0.84rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.submit:hover {
+  background: #4c5533;
+}
+
+.submit svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  color: #d6b982;
+}
+
+.formNote,
+.error {
+  margin-block-start: -0.15rem;
+  color: #635138;
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+.error {
+  color: #8a3026;
+  text-align: start;
+}
+
+.info {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.contactPhoto {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.office,
+.infoGrid,
+.infoStack {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.office {
+  gap: 0.6rem;
+  padding: 0.6rem;
+}
+
+.infoCard,
+.infoItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.infoCard {
+  padding: 0.65rem;
+}
+
+.icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  color: #876e46;
+}
+
+.info :is(h2, p, a, address) {
+  overflow-wrap: anywhere;
+}
+
+.info h2 {
+  color: #342b1d;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.info :is(p, a, address) {
+  color: #5a4831;
+  font-size: 0.75rem;
+  font-style: normal;
+  line-height: 1.4;
+}
+
+.info a {
+  display: inline-block;
+}
+
+.info a:hover,
+.formNote a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.mapSlot {
+  display: grid;
+  min-height: 6rem;
+  place-content: center;
+  justify-items: center;
+  gap: 0.35rem;
+  border-radius: 0.6rem;
+  background: #e6c89841;
+  color: #665234;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.page :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #94703a;
+  outline-offset: 2px;
+}
+
+@media (width >= 29rem) {
+  .fieldPair,
+  .infoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .office {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+
+  .office .infoItem + .infoItem {
+    padding-inline-start: 0.55rem;
+    border-inline-start: 1px solid #d5bd946e;
+  }
+}
+
+@media (width >= 54rem) {
+  .layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 64rem) {
+  .page {
+    width: min(74.5rem, calc(100% - min(24vw, 18rem)));
+  }
+}

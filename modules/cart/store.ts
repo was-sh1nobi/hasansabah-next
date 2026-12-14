@@ -1,9 +1,11 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { SHOP_PRODUCTS } from "@/modules/shop/shop.data";
 
 type Cart = Readonly<Record<string, number>>;
 const key = "hasansabah.cart.v1";
+const catalogIds = new Set(SHOP_PRODUCTS.map(({ id }) => id));
 const empty: Cart = {};
 let cart = empty;
 const listeners = new Set<() => void>();
@@ -13,7 +15,7 @@ function readCart(): Cart {
     const raw: unknown = JSON.parse(localStorage.getItem(key) ?? "{}");
     if (raw && typeof raw === "object" && !Array.isArray(raw)) {
       return Object.fromEntries(Object.entries(raw).filter(([id, quantity]) =>
-        /^[a-z0-9-]+$/.test(id) && Number.isSafeInteger(quantity) && quantity > 0 && quantity <= 99,
+        catalogIds.has(id) && Number.isSafeInteger(quantity) && quantity > 0 && quantity <= 99,
       ));
     }
   } catch {

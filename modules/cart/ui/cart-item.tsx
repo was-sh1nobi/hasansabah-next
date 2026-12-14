@@ -15,7 +15,7 @@ export function CartItem({ item, selected, onSelect, onQuantity, onRemove }: Pro
   return (
     <li className="flex flex-wrap items-center gap-2 rounded-xl border border-olive/20 bg-cream/55 p-3 sm:gap-3">
       <input type="checkbox" className="size-4 accent-olive-dark" aria-label={`انتخاب ${title}`} checked={selected} onChange={onSelect} />
-      {item.image ? <Image src={item.image} alt="" width={60} height={72} className="h-16 w-12 object-contain" />
+      {item.image ? <Image src={item.image} alt="" width={60} height={72} className="h-16 w-12 border-none object-contain outline-none" />
         : <span aria-hidden="true" className="grid h-16 w-12 place-items-center rounded-lg border border-dashed border-olive/40 text-olive-dark"><ShopIcon name="basket" /></span>}
       <div className="min-w-[7rem] flex-1">
         <p className="text-sm font-bold">{item.name}</p>

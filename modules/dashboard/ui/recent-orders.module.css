@@ -19,3 +19,113 @@
 .empty a { text-decoration:underline; }
 .order summary:focus-visible,.orderLink:focus-visible { outline:2px solid #a88535; outline-offset:3px; }
 @media (width < 40rem) { .order summary { grid-template-columns:minmax(0,1fr) auto; gap:.6rem; padding:.75rem; } .orderIdentity { grid-column:1; } .amount { grid-column:1; grid-row:2; } .badge { grid-column:2; grid-row:1; font-size:.6rem; } .chevron { grid-column:2; grid-row:2; justify-self:end; } }
+
+.tableScroll {
+  overflow-x: auto;
+  border: 1px solid #c9a66f;
+  border-radius: 0.55rem;
+}
+
+.table {
+  width: 100%;
+  min-width: 38rem;
+  border-collapse: collapse;
+  color: #332b20;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  text-align: start;
+}
+
+.table thead {
+  background: #efddbc;
+  color: #2d2418;
+}
+
+.table tr > * {
+  padding: 0.5rem clamp(0.55rem, 1.3vw, 0.9rem);
+  border-block-end: 1px solid #d5b784a8;
+  text-align: start;
+}
+
+.table tr > :not(.products) {
+  white-space: nowrap;
+}
+
+.table tr > :last-child {
+  text-align: center;
+}
+
+.table tbody tr:last-child > * {
+  border-block-end: 0;
+}
+
+.table tbody th {
+  font-weight: 700;
+}
+
+.orderNumber {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.products span {
+  display: block;
+}
+
+.tableBadge,
+.tableAction {
+  min-block-size: 1.5rem;
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid;
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.tableBadge {
+  border-color: #dbb573;
+  border-radius: 999px;
+  background: #f7e2bb;
+  color: #744916;
+}
+
+.tableBadge[data-status="delivered"] {
+  border-color: #a4b797;
+  background: #e0e9d8;
+  color: #345334;
+}
+
+.tableBadge[data-status="cancelled"] {
+  border-color: #dbab97;
+  background: #f7e1d8;
+  color: #803c29;
+}
+
+.tableAction {
+  border-color: #bd9e6d;
+  border-radius: 0.45rem;
+  background: #faeed7;
+  color: #433722;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.tableAction:hover,
+.tableAction[aria-expanded="true"] {
+  background: #eed9b4;
+}
+
+.tableScroll:focus-visible,
+.tableAction:focus-visible {
+  outline: 2px solid #917035;
+  outline-offset: 2px;
+}
+
+.details {
+  background: #f6e8cd;
+}
+
+.details > td {
+  padding-block: 0.95rem 0.2rem;
+}

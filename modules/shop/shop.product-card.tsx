@@ -2,48 +2,48 @@
 
 import Link from "next/link";
 import { cartService, useCart } from "@/modules/cart/store";
+import { cartMoney, cartNumber } from "@/modules/cart/ui/cart-model";
+import { toggleShopFavorite } from "./shop.favorites";
 import { ShopIcon } from "./shop.icons";
 import { ShopImage } from "./shop.image";
 import type { ShopProduct } from "./shop.types";
+import styles from "./shop.module.css";
 
-type Props = {
-  product: ShopProduct;
-  onAdd?: (productId: string) => void;
-};
-
-export function ShopProductCard({ product, onAdd }: Props) {
+export function ShopProductCard({ product, favorite }: { product: ShopProduct; favorite: boolean }) {
   const quantity = useCart()[product.id] ?? 0;
+  const orderable = product.inStock !== false;
+
   return (
-    <article
-      className="flex h-full flex-col"
-      aria-labelledby={`product-${product.id}`}
-    >
-      <ShopImage src={product.image} alt={product.name} />
-      <div className="flex flex-1 flex-col items-center pt-5 text-center">
-        <h2
-          id={`product-${product.id}`}
-          className="font-display text-[28px] leading-normal sm:text-2xl min-[75rem]:text-[clamp(22px,1.8vw,28px)]"
-        >
-          {product.name}
-        </h2>
-        <p className="mt-1 text-[15px] leading-[1.8]">
-          {product.weightLabel}
-        </p>
-        <p className="border-olive/30 mt-3 mb-4 w-4/5 border-t pt-2 text-base font-medium">
-          قیمت روز
-        </p>
-        <button
-          type="button"
-          className="bg-olive-dark text-cream enabled:hover:bg-olive focus-visible:outline-olive mt-auto inline-flex min-h-11 w-full max-w-[220px] items-center justify-center gap-2 rounded-full px-5 py-2 text-[13px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed sm:min-h-10 sm:px-2 sm:text-[11px] min-[75rem]:gap-3 min-[75rem]:px-4 min-[75rem]:text-xs"
-          disabled={quantity >= 99}
-          aria-label={`افزودن ${product.name}، ${product.weightLabel} به سبد خرید`}
-          onClick={() => onAdd ? onAdd(product.id) : cartService.add(product.id)}
-        >
-          <ShopIcon name="basket" />
-          <span>افزودن به سبد خرید</span>
-        </button>
-        {quantity > 0 && <Link href="/dashboard/cart" className="mt-2 text-xs underline">{quantity.toLocaleString("fa-IR")} عدد در سبد خرید</Link>}
+    <article className={styles.card} aria-labelledby={`product-${product.id}`}>
+      <div className={styles.productBadges}>
+        <span className={styles.weightBadge}>{product.weightLabel}</span>
+        {product.premium && <span className={styles.premiumBadge}>پریمیوم</span>}
       </div>
+      <button
+        type="button"
+        className={styles.favorite}
+        aria-label={`علاقه‌مندی ${product.name}، ${product.weightLabel}`}
+        aria-pressed={favorite}
+        onClick={() => toggleShopFavorite(product.id)}
+      >
+        <ShopIcon name="heart" />
+      </button>
+      <ShopImage src={product.image} />
+      <div className={styles.productDetails}>
+        <h2 id={`product-${product.id}`}>{product.name}</h2>
+        <p>{product.price === undefined ? "قیمت روز" : cartMoney(product.price)}</p>
+      </div>
+      <button
+        type="button"
+        className={styles.add}
+        aria-label={`افزودن ${product.name}، ${product.weightLabel} به سبد خرید`}
+        disabled={!orderable || quantity >= 99}
+        onClick={() => cartService.add(product.id)}
+      >
+        <ShopIcon name="basket" />
+        {orderable ? "افزودن به سبد خرید" : "ناموجود"}
+      </button>
+      {quantity > 0 && <Link href="/dashboard/cart" className={styles.cartStatus}>{cartNumber.format(quantity)} عدد در سبد خرید</Link>}
     </article>
   );
 }

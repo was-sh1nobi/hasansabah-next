@@ -9,13 +9,15 @@ export type Order = {
   total: number;
   status: "preparing" | "shipping" | "delivered" | "cancelled";
   shipping?: CheckoutPreferences["shipping"];
-  items?: { name: string; quantity: number; weight: string }[];
+  items?: { productId?: string; name: string; quantity: number; weight: string }[];
 };
 
 export type DashboardData = {
   profile: Profile;
   orders: Order[];
   preferences: CheckoutPreferences;
+  loyaltyPoints?: number | null;
+  walletCredit?: number | null;
 };
 
 export const SHIPPING_METHODS = [

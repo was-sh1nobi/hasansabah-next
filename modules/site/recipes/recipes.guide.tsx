@@ -23,22 +23,20 @@ function RecipeImage({
   alt,
   sizes,
   className,
-  decorative = false,
 }: {
   src: string;
   alt: string;
   sizes: string;
   className: string;
-  decorative?: boolean;
 }) {
   return (
-    <div className={cn("relative overflow-hidden", className)}>
+    <div className={cn("relative", className)}>
       <Image
         src={src}
         alt={alt}
         fill
         sizes={sizes}
-        className={decorative ? "object-contain mix-blend-multiply" : "object-cover"}
+        className="border-none object-contain outline-none"
       />
     </div>
   );
@@ -239,8 +237,7 @@ export function RecipesGuide() {
               src="/images/heritage/rice-panicles.webp"
               alt=""
               sizes="112px"
-              decorative
-              className="hidden aspect-square w-28 rounded-lg lg:flex"
+              className="hidden aspect-square w-28 lg:flex"
             />
 
             <RadioPillGroup
@@ -268,8 +265,7 @@ export function RecipesGuide() {
               src="/images/heritage/serving-dish.webp"
               alt=""
               sizes="112px"
-              decorative
-              className="hidden aspect-square w-28 rounded-lg lg:flex"
+              className="hidden aspect-square w-28 lg:flex"
             />
           </div>
 
@@ -351,7 +347,7 @@ export function RecipesGuide() {
               src="/images/heritage/cooked-rice.webp"
               alt="تصویر برنج پخته‌شده حسن صباح"
               sizes="(min-width: 1024px) 400px, 92vw"
-              className="aspect-[4/3] w-full rounded-2xl"
+              className="aspect-[4/3] w-full"
             />
 
             <div className="border-olive-dark/18 bg-olive/[0.09] mt-6 rounded-xl border p-5 sm:p-6">

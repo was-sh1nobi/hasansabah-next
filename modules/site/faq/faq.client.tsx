@@ -122,7 +122,6 @@ function FaqIcon({ name, className }: { name: FaqIconName; className?: string })
 export function FaqClient() {
   const [category, setCategory] = useState<FaqCategoryId>("all");
   const [query, setQuery] = useState("");
-  const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
 
   const normalized = query.trim().toLowerCase();
   const visibleItems = FAQ_ITEMS.filter((item) => {
@@ -133,14 +132,6 @@ export function FaqClient() {
       item.answer.toLowerCase().includes(normalized)
     );
   });
-
-  function selectCategory(next: FaqCategoryId) {
-    setCategory(next);
-    const first = FAQ_ITEMS.find(
-      (item) => next === "all" || item.category === next,
-    );
-    setOpenId(first?.id ?? null);
-  }
 
   return (
     <div className="mx-auto max-w-6xl px-5 pb-12 sm:px-8 md:pb-16">
@@ -188,86 +179,40 @@ export function FaqClient() {
         {/* Right column: FAQ accordion */}
         <section aria-label="فهرست سوالات متداول" className="min-w-0">
           {visibleItems.length > 0 ? (
-            <div className="space-y-3">
-              {visibleItems.map((item) => {
-                const isOpen = openId === item.id;
-                const panelId = `faq-panel-${item.id}`;
-                const btnId = `faq-btn-${item.id}`;
-
-                return (
-                  <article
-                    key={item.id}
-                    className={cn(
-                      "overflow-hidden rounded-xl border transition-colors",
-                      isOpen
-                        ? "border-olive-dark/30 bg-cream/45 shadow-[0_10px_24px_-18px_rgba(44,53,32,0.5)]"
-                        : "border-olive-dark/20 bg-cream/35 hover:bg-cream/55",
-                    )}
-                  >
-                    <h2 className="m-0">
-                      <button
-                        id={btnId}
-                        type="button"
-                        aria-expanded={isOpen}
-                        aria-controls={panelId}
-                        onClick={() => setOpenId(isOpen ? null : item.id)}
-                        className={cn(
-                          "focus-visible:ring-olive-dark/50 flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-start transition-colors focus-visible:ring-2 focus-visible:outline-none sm:px-5 sm:py-4",
-                          isOpen
-                            ? "bg-olive-dark text-cream"
-                            : "text-ink bg-transparent",
-                        )}
-                      >
-                        <span className="flex min-w-0 items-center gap-3.5">
-                          <FaqIcon
-                            name={item.icon}
-                            className={
-                              isOpen ? "text-gold" : "text-olive-dark/85"
-                            }
-                          />
-                          <span
-                            aria-hidden="true"
-                            className={cn(
-                              "h-5 w-px shrink-0",
-                              isOpen ? "bg-cream/25" : "bg-olive-dark/20",
-                            )}
-                          />
-                          <span className="text-sm font-bold leading-7 sm:text-base lg:text-[17px]">
-                            {item.question}
-                          </span>
-                        </span>
-
-                        <svg
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.9"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          aria-hidden="true"
-                          className={cn(
-                            "size-5 shrink-0 transition-transform duration-200",
-                            isOpen ? "rotate-180 text-cream" : "text-ink/75",
-                          )}
-                        >
-                          <path d="m6 9 6 6 6-6" />
-                        </svg>
-                      </button>
-                    </h2>
-
-                    {isOpen && (
-                      <div
-                        id={panelId}
-                        role="region"
-                        aria-labelledby={btnId}
-                        className="text-ink/85 px-5 py-4 text-sm leading-8 sm:px-6 sm:text-[15px]"
-                      >
-                        {item.answer}
-                      </div>
-                    )}
-                  </article>
-                );
-              })}
+            <div key={category} className="space-y-3">
+              {visibleItems.map((item, index) => (
+                <details
+                  key={item.id}
+                  name="faq-questions"
+                  open={index === 0}
+                  className="group/faq border-olive-dark/20 bg-cream/35 hover:bg-cream/55 open:border-olive-dark/30 open:bg-cream/45 open:shadow-[0_10px_24px_-18px_rgba(44,53,32,0.5)] overflow-hidden rounded-xl border transition-colors"
+                >
+                  <summary className="focus-visible:ring-olive-dark/50 group-open/faq:bg-olive-dark group-open/faq:text-cream flex w-full cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 text-start transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:outline-none sm:px-5 sm:py-4 [&::-webkit-details-marker]:hidden">
+                    <span className="flex min-w-0 items-center gap-3.5">
+                      <FaqIcon name={item.icon} className="text-olive-dark/85 group-open/faq:text-gold" />
+                      <span aria-hidden="true" className="bg-olive-dark/20 group-open/faq:bg-cream/25 h-5 w-px shrink-0" />
+                      <span className="text-sm font-bold leading-7 sm:text-base lg:text-[17px]">
+                        {item.question}
+                      </span>
+                    </span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.9"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="text-ink/75 group-open/faq:text-cream group-open/faq:rotate-180 size-5 shrink-0 transition-transform duration-200"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </summary>
+                  <p className="text-ink/85 px-5 py-4 text-sm leading-8 sm:px-6 sm:text-[15px]">
+                    {item.answer}
+                  </p>
+                </details>
+              ))}
             </div>
           ) : (
             <div className="border-olive-dark/25 bg-cream/35 rounded-xl border px-6 py-10 text-center">
@@ -278,7 +223,7 @@ export function FaqClient() {
                 type="button"
                 onClick={() => {
                   setQuery("");
-                  selectCategory("all");
+                  setCategory("all");
                 }}
                 className="bg-olive-dark text-cream hover:bg-olive mt-4 cursor-pointer rounded-full px-6 py-2 text-sm font-medium transition-colors"
               >
@@ -319,7 +264,7 @@ export function FaqClient() {
                       <button
                         type="button"
                         aria-pressed={active}
-                        onClick={() => selectCategory(cat.id)}
+                        onClick={() => setCategory(cat.id)}
                         className={cn(
                           "focus-visible:ring-olive-dark/50 flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none sm:text-[15px]",
                           active
@@ -342,13 +287,13 @@ export function FaqClient() {
               </ul>
             </nav>
 
-            <div className="relative mt-5 hidden aspect-[4/3] w-full overflow-hidden rounded-lg lg:block">
+            <div className="relative mt-5 hidden aspect-[4/3] w-full lg:block">
               <Image
                 src="/images/heritage/faq-rice-farmer.webp"
                 alt="کشاورز در شالیزار الموت"
                 fill
                 sizes="240px"
-                className="object-cover"
+                className="border-none object-contain outline-none"
               />
             </div>
           </div>

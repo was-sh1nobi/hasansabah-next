@@ -15,15 +15,6 @@ export const metadata: Metadata = {
 
 const FAQ_HERO_IMAGE = "/images/heritage/faq-hero.webp";
 
-const HERO_MASK_STYLE = {
-  maskImage:
-    "linear-gradient(to right, #000 0%, #000 44%, rgba(0,0,0,0.55) 58%, transparent 78%), linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%)",
-  WebkitMaskImage:
-    "linear-gradient(to right, #000 0%, #000 44%, rgba(0,0,0,0.55) 58%, transparent 78%), linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%)",
-  maskComposite: "intersect",
-  WebkitMaskComposite: "source-in",
-} as const;
-
 export default function FaqPage() {
   return (
     <main className="text-ink" dir="rtl" lang="fa">
@@ -34,15 +25,15 @@ export default function FaqPage() {
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
-          style={HERO_MASK_STYLE}
         >
           <Image
             src={FAQ_HERO_IMAGE}
             alt=""
-            fill
+            width={1536}
+            height={504}
             loading="eager"
             sizes="100vw"
-            className="object-cover object-[left_bottom]"
+            className="absolute bottom-0 left-0 h-auto max-h-full w-auto max-w-full border-none outline-none [mask-image:linear-gradient(to_right,#000_60%,transparent)]"
           />
         </div>
         <div

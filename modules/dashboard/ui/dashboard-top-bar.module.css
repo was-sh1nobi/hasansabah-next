@@ -1,0 +1,168 @@
+.topBar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1.25rem;
+  row-gap: 0.7rem;
+  margin-block-end: 1rem;
+  padding-block-end: 0.9rem;
+  border-block-end: 1px solid #ae895780;
+  color: #322c1e;
+}
+
+.greeting {
+  min-inline-size: 0;
+}
+
+.greeting p {
+  font-size: clamp(0.95rem, 1.65vw, 1.3rem);
+  font-weight: 800;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.date {
+  display: block;
+  min-block-size: 1.2em;
+  margin-block-start: 0.15rem;
+  color: #5d4d36;
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+.tools {
+  display: flex;
+  flex: 0 1 17rem;
+  align-items: center;
+  gap: 0.5rem;
+  min-inline-size: 0;
+}
+
+.search {
+  position: relative;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.search input {
+  width: 100%;
+  min-block-size: 2rem;
+  padding-block: 0.3rem;
+  padding-inline: 2rem 0.5rem;
+  border: 1px solid #b9966399;
+  border-radius: 0.45rem;
+  background: #fff3dc;
+  color: #322c1e;
+  font-size: 0.75rem;
+  box-shadow: inset 0 1px 2px #88643712;
+}
+
+.search input::placeholder {
+  color: #6b5b40;
+}
+
+.searchButton {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0.2rem;
+  display: grid;
+  width: 1.6rem;
+  place-items: center;
+  color: #66573b;
+  cursor: pointer;
+}
+
+.searchButton svg,
+.iconControl svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.results,
+.notice {
+  position: absolute;
+  inset-block-start: calc(100% + 0.35rem);
+  border: 1px solid #b9966399;
+  border-radius: 0.55rem;
+  background: #fff3dc;
+  box-shadow: 0 4px 10px #684a2526;
+  font-size: 0.75rem;
+}
+
+.results {
+  display: none;
+  inset-inline: 0;
+  min-inline-size: min(9rem, 100%);
+  padding: 0.25rem;
+}
+
+.search:focus-within .results {
+  display: block;
+}
+
+.results a,
+.results p {
+  display: block;
+  padding: 0.35rem 0.5rem;
+}
+
+.results a:hover,
+.results a:focus-visible {
+  border-radius: 0.3rem;
+  background: #ead9b5;
+}
+
+.notifications {
+  position: relative;
+}
+
+.notice {
+  inset-inline-end: 0;
+  inline-size: 10.5rem;
+  padding: 0.65rem;
+}
+
+.iconControl {
+  position: relative;
+  display: grid;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid #b9966399;
+  border-radius: 50%;
+  background: #faebcd;
+  color: #4a412e;
+  list-style: none;
+  cursor: pointer;
+}
+
+.iconControl::-webkit-details-marker {
+  display: none;
+}
+
+.iconControl:hover {
+  background: #f0dfb8;
+}
+
+.cartCount {
+  position: absolute;
+  inset-block-start: -0.3rem;
+  inset-inline-start: -0.28rem;
+  min-inline-size: 0.95rem;
+  padding: 0 0.16rem;
+  border-radius: 999px;
+  background: #354025;
+  color: #fff1d2;
+  font-size: 0.61rem;
+  line-height: 0.95rem;
+  text-align: center;
+}
+
+.topBar :is(a, button, input, summary):focus-visible {
+  outline: 2px solid #94703a;
+  outline-offset: 2px;
+}

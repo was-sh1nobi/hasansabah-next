@@ -25,8 +25,8 @@
 .product { display:flex; align-items:center; gap:.6rem; }
 .product strong { display:block; font-size:.75rem; }
 .product small { display:block; color:#827457; margin-top:.3rem; max-width:12rem; white-space:normal; }
-.productArtwork { position:relative; width:2.6rem; height:3.2rem; overflow:hidden; border-radius:.5rem; flex-shrink:0; }
-.productArtwork img { object-fit:cover; }
+.productArtwork { position:relative; width:2.6rem; height:3.2rem; flex-shrink:0; }
+.productArtwork img { border:none; object-fit:contain; outline:none; }
 .amount { font-weight:700; }
 .amount small { font-size:.65rem; }
 .carrier { font-weight:700; color:#7e7458; }
