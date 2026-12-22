@@ -21,11 +21,11 @@ const previewData: DashboardData = {
   walletCredit: 450_000,
 };
 
-export function DashboardContent({ children }: { children: (data: DashboardData) => ReactNode }) {
+export function DashboardContent({ children, previewAdditionalOrders = [] }: { children: (data: DashboardData) => ReactNode; previewAdditionalOrders?: DashboardData["orders"] }) {
   const { status } = useUser();
   const showPreview = dashboardPreview && status !== "authenticated";
   const { data, isError, refetch } = useQuery({ ...dashboardQuery, enabled: !showPreview });
-  if (showPreview) return children(previewData);
+  if (showPreview) return children({ ...previewData, orders: [...previewData.orders, ...previewAdditionalOrders] });
   if (data) return children(data);
   if (isError) {
     return (

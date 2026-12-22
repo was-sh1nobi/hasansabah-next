@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { CONTACT_EMAIL } from "./contact.data";
-import styles from "./contact.module.css";
+import { styles } from "./contact.styles";
 
 const subjects = [
   "سفارش و خرید برنج",

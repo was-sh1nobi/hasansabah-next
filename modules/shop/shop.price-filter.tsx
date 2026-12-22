@@ -1,6 +1,6 @@
 import { RangeSlider, type RangeValue } from "@/modules/shared/ui/range-slider/range-slider";
 import { SHOP_PRICE_RANGE } from "./shop.data";
-import styles from "./shop.module.css";
+import { styles } from "./shop.styles";
 
 export function ShopPriceFilter({ value, onChange, available }: {
   value: RangeValue;

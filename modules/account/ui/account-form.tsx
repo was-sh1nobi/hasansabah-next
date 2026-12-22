@@ -8,7 +8,7 @@ import { accountReturnPath } from "@/modules/account/navigation";
 import type { AuthFormResult } from "@/modules/account/api/user-service";
 import { useAuthenticate } from "@/modules/account/api/use-auth-mutations";
 
-import styles from "./account.module.css";
+import { styles } from "./account.styles";
 
 const FIELD_SHELL =
   "border-olive-dark/40 focus-within:border-olive-dark flex items-center gap-3 rounded-xl border bg-transparent px-3.5 transition-colors";

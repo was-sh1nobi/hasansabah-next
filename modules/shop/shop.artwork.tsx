@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import styles from "./shop.module.css";
+import { styles } from "./shop.styles";
 
 export function ShopArtwork() {
   const [loaded, setLoaded] = useState(false);

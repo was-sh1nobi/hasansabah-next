@@ -7,7 +7,7 @@ import { cartService } from "@/modules/cart/store";
 import type { Order } from "@/modules/dashboard/model";
 import { OrderTimeline, type OrderTimelineStep } from "@/modules/dashboard/ui/order-timeline";
 import { HASAN_SABAH_RICE as quickBuyProduct } from "@/modules/shop/shop.data";
-import styles from "./overview.module.css";
+import { styles } from "./overview.styles";
 
 const date = new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium", timeZone: "UTC" });
 const steps: readonly OrderTimelineStep[] = [

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCart } from "@/modules/cart/store";
 import { cartNumber } from "@/modules/cart/ui/cart-model";
 import { ShopIcon } from "./shop.icons";
-import styles from "./shop.module.css";
+import { styles } from "./shop.styles";
 
 export function ShopCatalogActions({ favoritesOnly }: { favoritesOnly: boolean }) {
   const cart = useCart();

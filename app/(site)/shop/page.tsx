@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ShopCatalog } from "@/modules/shop/shop.catalog";
 import { ShopArtwork } from "@/modules/shop/shop.artwork";
 import { ShopHero } from "@/modules/shop/shop.hero";
-import styles from "@/modules/shop/shop.module.css";
+import { styles } from "@/modules/shop/shop.styles";
 
 export const metadata: Metadata = {
   title: "خرید برنج | دکان برنج حسن صباح",

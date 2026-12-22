@@ -1,65 +1,32 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-
+import { useState } from "react";
+import { useUser } from "@/modules/account/ui/user-provider";
 import { DashboardContent } from "@/modules/dashboard/ui/dashboard-data";
-import { useSaveName } from "@/modules/dashboard/api/use-dashboard-mutations";
-
-import type { Profile } from "@/modules/dashboard/model";
+import { dashboardPreview } from "@/modules/dashboard/dashboard-preview";
+import type { DashboardData } from "@/modules/dashboard/model";
+import { ProfileForm } from "./profile-form";
+import { ProfileSummary } from "./profile-summary";
+import { styles } from "./profile.styles";
 
 export default function ProfilePage() {
-  return <DashboardContent>{({ profile }) => <ProfileForm profile={profile} />}</DashboardContent>;
-}
-
-function ProfileForm({ profile }: { profile: Profile }) {
-  const { mutateAsync: saveName, isPending: pending } = useSaveName();
-  const [name, setName] = useState(profile.name);
-  const [message, setMessage] = useState<"saved" | "error" | null>(null);
-
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setMessage(null);
-    try {
-      await saveName(name.trim());
-      setName(name.trim());
-      setMessage("saved");
-    } catch {
-      setMessage("error");
-    }
-  }
+  const { status } = useUser();
+  const preview = dashboardPreview && status !== "authenticated";
 
   return (
-    <>
-      <h1 className="font-display mb-4 text-3xl sm:text-5xl">اطلاعات حساب</h1>
-      <form onSubmit={submit} className="max-w-xl space-y-4 rounded-2xl border border-olive-dark/25 bg-cream/65 p-4 sm:p-7">
-        <div>
-          <p className="text-sm text-ink-muted">شماره موبایل یا ایمیل ورود</p>
-          <p dir="auto" className="mt-1 w-fit max-w-full wrap-anywhere font-semibold">{profile.identifier}</p>
-        </div>
+    <DashboardContent>
+      {(data) => <ProfileView key={`${preview}:${data.profile.identifier}`} data={data} preview={preview} />}
+    </DashboardContent>
+  );
+}
 
-        <label className="block text-sm" htmlFor="profile-name">نام و نام خانوادگی</label>
-        <input
-          id="profile-name"
-          name="name"
-          autoComplete="name"
-          value={name}
-          required
-          disabled={pending}
-          minLength={2}
-          maxLength={80}
-          onChange={(event) => {
-            setName(event.target.value);
-            setMessage(null);
-          }}
-          className="w-full rounded-xl border border-olive-dark/45 bg-transparent px-3 py-2"
-        />
+function ProfileView({ data, preview }: { data: DashboardData; preview: boolean }) {
+  const [savedName, setSavedName] = useState(data.profile.name);
 
-        <button type="submit" disabled={pending || name.trim().length < 2 || name.trim() === profile.name} className="cursor-pointer rounded-full bg-olive-dark px-4 py-2.5 text-sm text-cream hover:bg-olive disabled:cursor-default disabled:opacity-55">
-          {pending ? "در حال ذخیره…" : "ذخیرهٔ تغییرات"}
-        </button>
-        {message === "saved" && <p role="status" className="text-sm text-olive-dark">تغییرات ذخیره شد.</p>}
-        {message === "error" && <p role="alert" className="text-sm text-red-800">ذخیره ممکن نشد. دوباره امتحان کنید.</p>}
-      </form>
-    </>
+  return (
+    <div className={styles.grid}>
+      <ProfileForm profile={data.profile} preview={preview} savedName={savedName} onSaved={setSavedName} />
+      <ProfileSummary name={savedName} preview={preview} walletCredit={data.walletCredit} loyaltyPoints={data.loyaltyPoints} />
+    </div>
   );
 }

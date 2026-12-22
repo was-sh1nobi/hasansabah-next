@@ -2,23 +2,24 @@
 
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState, useSyncExternalStore } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { Suspense, useState, useSyncExternalStore } from "react";
 
 import { useUser } from "@/modules/account/ui/user-provider";
+import { useSellerReportsAccess } from "@/modules/dashboard/reports/use-seller-reports-access";
 import { useCart } from "@/modules/cart/store";
 import { dashboardQuery } from "@/modules/dashboard/api/dashboard-query";
 import { dashboardPreview } from "@/modules/dashboard/dashboard-preview";
 import { ShopIcon } from "@/modules/shop/shop.icons";
-import styles from "./dashboard-top-bar.module.css";
+import { SHOP_PRODUCTS } from "@/modules/shop/shop.data";
+import { cartItemId } from "@/modules/cart/ui/cart-model";
+import { dashboardPages, getDashboardPage } from "./dashboard-pages";
+import { styles } from "./dashboard-top-bar.styles";
 
 const cartHref = "/dashboard/cart";
 const destinations = [
   { title: "نمای کلی پیشخوان", href: "/dashboard" },
-  { title: "سفارش‌های من", href: "/dashboard/orders" },
-  { title: "سبد خرید", href: cartHref },
-  { title: "ارسال و پرداخت", href: "/dashboard/preferences" },
-  { title: "اطلاعات حساب", href: "/dashboard/profile" },
+  ...dashboardPages.map(({ searchTitle, path }) => ({ title: searchTitle, href: path })),
 ];
 
 const dateFormat = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
@@ -40,16 +41,22 @@ function normalizeSearch(value: string) {
   return value.trim().replace(/‌/g, " ").replace(/ي/g, "ی").replace(/ك/g, "ک");
 }
 
-function DashboardSearch({ canAccessDashboard }: { canAccessDashboard: boolean }) {
+function DashboardSearch({ canAccessDashboard, isCart }: { canAccessDashboard: boolean; isCart: boolean }) {
   const [query, setQuery] = useState("");
   const router = useRouter();
+  const cart = useCart();
+  const canAccessReports = useSellerReportsAccess();
   const term = normalizeSearch(query);
-  const matches = term ? destinations.filter(({ title, href }) =>
-    (canAccessDashboard || href === cartHref) && normalizeSearch(title).includes(term),
-  ) : [];
+  const options = isCart
+    ? SHOP_PRODUCTS.filter(({ id }) => cart[id] > 0).map(({ id, name, weightLabel }) => ({
+      title: `${name} (${weightLabel})`, href: `${cartHref}#${cartItemId(id)}`,
+    }))
+    : destinations.filter(({ href }) => (canAccessDashboard || href === cartHref) && (href !== "/dashboard/reports/seller" || canAccessReports));
+  const matches = term ? options.filter(({ title }) => normalizeSearch(title).includes(term)) : [];
+  const placeholder = isCart ? "جستجو در سبد خرید..." : "جست‌وجو در پنل...";
 
   return (
-    <form className={styles.search} role="search" aria-label="جست‌وجو در داشبورد" onSubmit={(event) => {
+    <form className={styles.search} role="search" aria-label={placeholder} onSubmit={(event) => {
       event.preventDefault();
       const firstMatch = matches[0];
       if (firstMatch) {
@@ -60,14 +67,14 @@ function DashboardSearch({ canAccessDashboard }: { canAccessDashboard: boolean }
       <button type="submit" className={styles.searchButton} aria-label="جست‌وجو">
         <ShopIcon name="search" />
       </button>
-      <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} aria-label="جست‌وجوی بخش‌های داشبورد" placeholder="جست‌وجو" />
+      <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} aria-label={placeholder} placeholder={placeholder} />
       {term && (
         <div className={styles.results}>
           {matches.length ? (
             <ul>{matches.map(({ title, href }) => (
               <li key={href}><Link href={href} onClick={() => setQuery("")}>{title}</Link></li>
             ))}</ul>
-          ) : <p role="status">بخشی پیدا نشد.</p>}
+          ) : <p role="status">{isCart ? "کالایی پیدا نشد." : "بخشی پیدا نشد."}</p>}
         </div>
       )}
     </form>
@@ -75,10 +82,20 @@ function DashboardSearch({ canAccessDashboard }: { canAccessDashboard: boolean }
 }
 
 export function DashboardTopBar() {
+  return (
+    <Suspense fallback={<div className="mb-4 min-h-20 border-b border-[#ae895780]" aria-hidden="true" />}>
+      <DashboardTopBarContent />
+    </Suspense>
+  );
+}
+
+function DashboardTopBarContent() {
+  const pathname = usePathname();
+  const page = getDashboardPage(pathname);
   const { status, user } = useUser();
   const signedIn = status === "authenticated";
   const sessionName = user?.name?.trim();
-  const { data } = useQuery({ ...dashboardQuery, enabled: signedIn && !sessionName });
+  const { data } = useQuery({ ...dashboardQuery, enabled: !page && signedIn && !sessionName });
   const name = signedIn ? sessionName || data?.profile?.name?.trim() : dashboardPreview ? "کاربر آزمایشی" : undefined;
   const date = useSyncExternalStore(subscribeToDate, getLocalDate, () => "");
   const cart = useCart();
@@ -87,11 +104,19 @@ export function DashboardTopBar() {
   return (
     <header className={styles.topBar}>
       <div className={styles.greeting}>
-        <p>{name ? `سلام ${name} عزیز، خوش آمدید` : "سلام، خوش آمدید"}</p>
-        <span className={styles.date}>{date}</span>
+        {page ? <>
+          <nav className="mb-1.5 flex flex-wrap items-center gap-1.5 text-[0.7rem] text-[#6b5b40]" aria-label="مسیر صفحه">
+            <Link href="/dashboard" className="hover:underline">پنل کاربری</Link><span aria-hidden="true">/</span><span aria-current="page">{page.breadcrumb}</span>
+          </nav>
+          <h1 className="text-[clamp(0.95rem,1.65vw,1.3rem)] leading-[1.5] font-extrabold wrap-anywhere">{page.title}</h1>
+          <span className={styles.date}>{page.description}</span>
+        </> : <>
+          <p>{name ? `سلام ${name} عزیز، خوش آمدید` : "سلام، خوش آمدید"}</p>
+          <span className={styles.date}>{date}</span>
+        </>}
       </div>
       <div className={styles.tools}>
-        <DashboardSearch canAccessDashboard={signedIn || dashboardPreview} />
+        <DashboardSearch key={pathname} canAccessDashboard={signedIn || dashboardPreview} isCart={pathname === cartHref} />
         <details className={styles.notifications}>
           <summary className={styles.iconControl} aria-label="اعلان‌ها">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

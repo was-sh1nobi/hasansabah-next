@@ -4,7 +4,7 @@ import { RecentOrders } from "@/modules/dashboard/ui/recent-orders";
 import { DashboardContent } from "@/modules/dashboard/ui/dashboard-data";
 import { OverviewOrderPanels } from "./overview-order-panels";
 import { OverviewStats } from "./overview-stats";
-import styles from "./overview.module.css";
+import { styles } from "./overview.styles";
 
 export default function DashboardPage() {
   return (

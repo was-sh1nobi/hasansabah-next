@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Fragment, useId, useState } from "react";
 import type { Order } from "@/modules/dashboard/model";
 import { OrderTimeline, type OrderTimelineProps } from "./order-timeline";
-import styles from "./recent-orders.module.css";
+import { styles } from "./recent-orders.styles";
 
 const number = new Intl.NumberFormat("fa-IR");
 const date = new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium", timeZone: "UTC" });

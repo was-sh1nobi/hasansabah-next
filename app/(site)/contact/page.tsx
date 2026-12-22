@@ -4,7 +4,7 @@ import Image from "next/image";
 import contactPhoto from "@/public/Contact/Compressed/contact-compressed.webp";
 import { CONTACT_EMAIL } from "@/modules/site/contact/contact.data";
 import { ContactForm } from "@/modules/site/contact/contact.form";
-import styles from "@/modules/site/contact/contact.module.css";
+import { styles } from "@/modules/site/contact/contact.styles";
 import { HomepageDivider } from "@/modules/site/home/homepage.divider";
 
 export const metadata: Metadata = {

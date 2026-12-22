@@ -1,5 +1,5 @@
 import type { DashboardData } from "@/modules/dashboard/model";
-import styles from "./overview-stats.module.css";
+import { styles } from "./overview-stats.styles";
 
 const number = new Intl.NumberFormat("fa-IR");
 

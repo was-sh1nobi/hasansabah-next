@@ -141,7 +141,7 @@ export function RangeSlider({
         </div>
         <input
           ref={minimumInput}
-          className={RANGE_INPUT_CLASSES}
+          className={`${RANGE_INPUT_CLASSES} ${range[0] === ceiling ? "z-3" : "z-1"}`}
           type="range"
           name={name ? `${name}-min` : undefined}
           min={min}
@@ -152,7 +152,6 @@ export function RangeSlider({
           aria-valuemax={range[1]}
           aria-valuetext={format(range[0])}
           disabled={disabled}
-          style={{ zIndex: range[0] === ceiling ? 3 : 1 }}
           onChange={(event) => {
             void update("min", Number(event.target.value));
           }}

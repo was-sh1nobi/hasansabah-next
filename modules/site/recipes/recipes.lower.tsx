@@ -10,13 +10,13 @@ import { HASAN_SABAH_RICE } from "@/modules/shop/shop.data";
 import { HomepageOrnament } from "@/modules/site/home/homepage.divider";
 import { cookingArticles, type CookingArticle } from "./recipes.articles";
 import { RecipesGuide } from "./recipes.guide";
-import styles from "./recipes.module.css";
+import { styles } from "./recipes.styles";
 
 const benefits = [
-  { title: "کشت در دامنه‌های الموت", image: "/imgasico/second.webp" },
-  { title: "بدون مواد افزودنی", image: "/imgasico/first.webp" },
-  { title: "دست‌چین از شالیزارها", image: "/imgasico/third.webp" },
-  { title: "ارسال مستقیم", image: "/images/heritage/chapar.webp" },
+  { title: "کشت در دامنه‌های الموت", image: "/imgasico/recipes/Compressed/fields-compressed.webp" },
+  { title: "کیفیت ممتاز و عطر طبیعی", image: "/imgasico/recipes/Compressed/quality-compressed.webp" },
+  { title: "دست‌چین از شالیزارها", image: "/imgasico/recipes/Compressed/rice-compressed.webp" },
+  { title: "ارسال مستقیم", image: "/imgasico/recipes/Compressed/car-compressed.webp", imageClassName: "scale-[1.4]" },
 ];
 
 function SectionTitle({ id, children }: { id: string; children: ReactNode }) {
@@ -121,12 +121,14 @@ export function RecipesLower() {
     <div className={styles.lower}>
       <RecipesArticles />
       <FeaturedProduct />
-      <section aria-labelledby="why-hasan-sabah">
+      <section aria-labelledby="why-hasan-sabah" className="mt-20">
         <SectionTitle id="why-hasan-sabah">چرا برنج حسن صباح؟</SectionTitle>
         <ul className={styles.benefits}>
-          {benefits.map(({ title, image }) => (
+          {benefits.map(({ title, image, imageClassName }) => (
             <li key={title}>
-              <div className={styles.benefitImage}><Image src={image} alt="" fill sizes="88px" /></div>
+              <div className={styles.benefitImage}>
+                <Image src={image} alt="" fill sizes="88px" className={imageClassName} />
+              </div>
               <p>{title}</p>
             </li>
           ))}

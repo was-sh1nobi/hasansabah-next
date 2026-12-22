@@ -1,5 +1,5 @@
 import type { Order } from "@/modules/dashboard/model";
-import styles from "./order-stats.module.css";
+import { styles } from "./order-stats.styles";
 
 const number = new Intl.NumberFormat("fa-IR");
 const cards = [

@@ -8,7 +8,7 @@ import { SHOP_FILTER_GROUPS, SHOP_PRICE_RANGE, SHOP_PRODUCTS } from "./shop.data
 import { useFavoritesView, useShopFavorites } from "./shop.favorites";
 import { ShopFilters, type ShopFacet, type ShopFacets } from "./shop.filters";
 import { ShopProductCard } from "./shop.product-card";
-import styles from "./shop.module.css";
+import { styles } from "./shop.styles";
 
 const emptyFacets: ShopFacets = { category: [], weight: [], region: [] };
 const fullPrice: RangeValue = [SHOP_PRICE_RANGE.min, SHOP_PRICE_RANGE.max];

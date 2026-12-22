@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ShopIcon } from "./shop.icons";
-import styles from "./shop.module.css";
+import { styles } from "./shop.styles";
 
 export function ShopImage({ src }: { src?: string }) {
   return (

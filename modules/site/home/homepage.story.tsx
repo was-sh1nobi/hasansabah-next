@@ -74,7 +74,10 @@ export function HomepageStory() {
             alt="کشاورزان در شالیزارهای الموت با قلعه الموت در پس‌زمینه"
             width={1536}
             height={1024}
-            sizes="(min-width: 1024px) 672px, (min-width: 640px) 512px, 100vw"
+            sizes="(min-width: 1504px) 672px, (min-width: 1024px) calc(50vw - 80px), (min-width: 640px) 512px, min(448px, calc(100vw - 48px))"
+            loading="lazy"
+            decoding="async"
+            fetchPriority="low"
             className="h-auto w-full max-w-md drop-shadow-[0_16px_28px_rgba(44,53,32,0.16)] sm:max-w-lg lg:max-w-2xl"
           />
         </div>

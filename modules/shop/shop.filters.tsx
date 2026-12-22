@@ -5,7 +5,7 @@ import type { RangeValue } from "@/modules/shared/ui/range-slider/range-slider";
 import { SHOP_FILTER_GROUPS, SHOP_PRICE_RANGE, SHOP_PRODUCTS } from "./shop.data";
 import { ShopIcon } from "./shop.icons";
 import { ShopPriceFilter } from "./shop.price-filter";
-import styles from "./shop.module.css";
+import { styles } from "./shop.styles";
 
 export type ShopFacet = (typeof SHOP_FILTER_GROUPS)[number]["name"];
 export type ShopFacets = Record<ShopFacet, string[]>;

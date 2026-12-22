@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { HomepageCta } from "./homepage.cta";
 
 /**
@@ -15,7 +17,16 @@ export function HomepageHero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_65%,transparent)]"
       >
-        <div className="absolute inset-0 bg-[url('/backgrounds/homepage/hero.bg.webp')] bg-cover bg-[position:20%_center] bg-no-repeat md:bg-center" />
+        <Image
+          src="/backgrounds/homepage/hero.bg.webp"
+          alt=""
+          fill
+          sizes="max(100vw, 180svh)"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          className="object-cover object-[20%_center] md:object-center"
+        />
         <div className="absolute inset-0 bg-cream/40 lg:bg-cream/20" />
         {/* Soft wash to keep the dark text readable over the photo */}
         <div className="from-cream/75 via-cream/25 lg:from-cream/55 absolute inset-0 bg-gradient-to-l to-transparent lg:via-transparent" />

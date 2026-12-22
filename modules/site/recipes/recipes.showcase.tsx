@@ -5,7 +5,7 @@ import { useId, useRef, useState } from "react";
 import { ShopIcon } from "@/modules/shop/shop.icons";
 import { recipeCategories, recipeCollection, tahchin, type FeaturedRecipe, type RecipeCategory } from "./recipes.collection";
 import { RecipesHero } from "./recipes.hero";
-import styles from "./recipes.module.css";
+import { styles } from "./recipes.styles";
 
 const number = new Intl.NumberFormat("fa-IR");
 
@@ -32,7 +32,7 @@ export function RecipesShowcase() {
   }
 
   return (
-    <div className={styles.showcase}>
+    <div className={styles.showcase + "mb-10"}>
       <RecipesHero recipe={tahchin} onOpen={() => openRecipe(tahchin)} />
       <section className={styles.catalog} aria-label="دستورهای پخت">
         <div className={styles.toolbar}>

@@ -1,1 +1,5 @@
-export { default } from "@/modules/dashboard/orders/orders-page";
+import OrdersPage from "@/modules/dashboard/orders/orders-page";
+
+export default function OrderPage() {
+  return <OrdersPage />;
+}

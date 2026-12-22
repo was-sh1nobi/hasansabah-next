@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { DashboardHeader } from "@/modules/dashboard/ui/dashboard-header";
 import { useState, type FormEvent } from "react";
 
 import { DashboardContent } from "@/modules/dashboard/ui/dashboard-data";
@@ -10,8 +9,8 @@ import { useSavePreferences } from "@/modules/dashboard/api/use-dashboard-mutati
 import { HomepageOrnament } from "@/modules/site/home/homepage.divider";
 import { PAYMENT_METHODS, SHIPPING_METHODS, type CheckoutPreferences } from "@/modules/dashboard/model";
 
-import styles from "./preferences.module.css";
-import surface from "../ui/dashboard-surface.module.css";
+import { styles } from "./preferences.styles";
+import { styles as surface } from "../ui/dashboard-surface.styles";
 
 const icons = {
   shipping: "M3 5h11v12H3z M14 9h4l3 4v4h-7 M14 13h7 M9 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z M19 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",
@@ -120,8 +119,6 @@ function PreferencesForm({ saved }: { saved: CheckoutPreferences }) {
 
   return (
     <div className={surface.page}>
-      <DashboardHeader title="ارسال و پرداخت" description="روش دلخواهت رو برای ارسال بسته و پرداخت سفارش انتخاب کن." breadcrumb="ارسال و پرداخت" />
-
       <form method="post" onSubmit={submit}>
         <div className={styles.panelGrid}>
           <MethodChoices

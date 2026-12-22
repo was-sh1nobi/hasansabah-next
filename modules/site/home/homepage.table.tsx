@@ -12,7 +12,10 @@ export function HomepageTable() {
             alt="سفره ایرانی برای لحظه‌های دور هم بودن"
             width={1568}
             height={1003}
-            sizes="(min-width: 1024px) 60vw, 100vw"
+            sizes="(min-width: 1440px) 782px, (min-width: 1024px) 57vw, 100vw"
+            loading="lazy"
+            decoding="async"
+            fetchPriority="low"
             className="h-auto w-full"
           />
         </div>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import styles from "@/modules/dashboard/ui/dashboard-surface.module.css";
+import { styles } from "@/modules/dashboard/ui/dashboard-surface.styles";
 
 export function DashboardHeader({ title, description, breadcrumb }: { title: ReactNode; description: string; breadcrumb: string }) {
   return (

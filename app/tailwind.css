@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-lalezar), var(--font-vazirmatn), serif;
+  --font-nastaliq: var(--font-iran-nastaliq), serif;
+
+  --color-cream: #f4ead5;
+  --color-sand: #e4d3ad;
+  --color-olive: #55603a;
+  --color-olive-dark: #2c3520;
+  --color-gold: #c9a55f;
+  --color-ink: #1c1c1a;
+  --color-ink-muted: #464640;
+}

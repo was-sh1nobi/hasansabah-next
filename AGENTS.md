@@ -36,3 +36,10 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Frontend styling
+
+- Keep UI modular. Put reusable components in shared UI and feature-specific components and style maps next to their feature.
+- Use Tailwind CSS utilities for layout, appearance, responsive styles, and interactive states, including hover and focus. Keep utility class names statically discoverable. Put design tokens in the Tailwind theme.
+- Use native CSS only for complex animations and motion that needs keyframes or starting styles. Scope those rules in an animation module and honor reduced-motion preferences. Use Tailwind for ordinary hover and focus transitions.
+- Use inline styles only to supply runtime CSS custom properties that Tailwind utilities consume.

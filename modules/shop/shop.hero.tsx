@@ -1,4 +1,4 @@
-import styles from "./shop.module.css";
+import { styles } from "./shop.styles";
 
 export function ShopHero() {
   return (

@@ -1,6 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import type { FeaturedRecipe } from "./recipes.collection";
-import styles from "./recipes.module.css";
+import { styles } from "./recipes.styles";
 
 const number = new Intl.NumberFormat("fa-IR");
 

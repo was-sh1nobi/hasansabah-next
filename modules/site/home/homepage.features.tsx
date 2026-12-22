@@ -47,7 +47,10 @@ export function HomepageFeatures() {
                   alt=""
                   width={1774}
                   height={887}
-                  sizes="(min-width: 1024px) 288px, 256px"
+                  sizes={feature.image === "second.webp" ? "(min-width: 1024px) 384px, 320px" : "(min-width: 1024px) 288px, 256px"}
+                  loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
                   className={cn(
                     "h-full w-full object-contain",
                     feature.imageClass,

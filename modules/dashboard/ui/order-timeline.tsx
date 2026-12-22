@@ -1,5 +1,6 @@
 import type { Order } from "@/modules/dashboard/model";
-import styles from "./order-timeline.module.css";
+import type { CSSProperties } from "react";
+import { styles } from "./order-timeline.styles";
 
 export type OrderTimelineStage = "placed" | "preparing" | "shipping" | "delivered";
 export type OrderTimelineStep = {
@@ -41,7 +42,7 @@ export function OrderTimeline({ status, placedAt, stageDates, steps = defaultSte
   if (status === "cancelled") return <p role="status" className={`${styles.cancelled} ${className}`}>این سفارش لغو شده است.</p>;
   const active = stageOrder[status];
   return (
-    <ol className={`${styles.progress} ${className}`} aria-label={label} aria-live="polite" style={{ gridTemplateColumns: `repeat(${Math.max(1, steps.length)}, minmax(0, 1fr))` }}>
+    <ol className={`${styles.progress} ${className}`} aria-label={label} aria-live="polite" style={{ "--timeline-steps": Math.max(1, steps.length) } as CSSProperties}>
       {steps.map((step) => {
         const complete = stageOrder[step.id] <= active;
         const current = step.id === status;

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import styles from "./account.module.css";
+import { styles } from "./account.styles";
 
 const benefits = [
   {

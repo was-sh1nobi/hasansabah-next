@@ -7,7 +7,7 @@ import { toggleShopFavorite } from "./shop.favorites";
 import { ShopIcon } from "./shop.icons";
 import { ShopImage } from "./shop.image";
 import type { ShopProduct } from "./shop.types";
-import styles from "./shop.module.css";
+import { styles } from "./shop.styles";
 
 export function ShopProductCard({ product, favorite }: { product: ShopProduct; favorite: boolean }) {
   const quantity = useCart()[product.id] ?? 0;

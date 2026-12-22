@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { NAV_ITEMS } from "./nav";
@@ -21,8 +22,18 @@ const CONTACT = {
 export function SiteFooter() {
   return (
     <footer className="relative">
-      <div className="bg-olive-dark text-cream bg-[url('/backgrounds/footer/main-foot-bg.webp')] bg-cover bg-center bg-no-repeat">
-        <div className="mx-auto max-w-7xl px-6 pt-12 pb-8 md:px-10 md:pt-14 md:pb-10">
+      <div className="relative overflow-hidden bg-olive-dark text-cream">
+        <Image
+          src="/backgrounds/footer/main-foot-bg.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          loading="lazy"
+          decoding="async"
+          fetchPriority="low"
+          className="pointer-events-none object-cover object-center"
+        />
+        <div className="relative mx-auto max-w-7xl px-6 pt-12 pb-8 md:px-10 md:pt-14 md:pb-10">
           <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8">
             <div>
               <SiteBrand tone="cream" />
